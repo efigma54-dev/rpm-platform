@@ -1,0 +1,43 @@
+# Web framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# Database
+supabase==2.3.0
+asyncpg==0.29.0
+
+# Auth & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# Rate Limiting
+slowapi==0.1.9
+
+# Env
+python-dotenv==1.0.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# AI
+groq==0.4.1
+
+# Firebase Admin SDK
+firebase-admin==6.2.0
+
+# Date/Time
+python-dateutil==2.8.2
+
+# CORS & HTTP
+httpx==0.26.0
+
+# Monitoring (Optional)
+sentry-sdk[fastapi]==1.40.6
+
+# Redis (Optional)
+redis==5.0.1
+
+# Testing (Development)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.26.0

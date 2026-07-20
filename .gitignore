@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+dist/
+.cache/
+
+# Env files - SECURITY CRITICAL
+.env
+.env.local
+.env.*.local
+backend/env
+backend/.env
+backend/.env.local
+backend/.env.production
+backend/.env.staging
+*.env
+*.env.*
+
+# Security files - NEVER COMMIT
+*.key
+*.pem
+*.crt
+service-account-key.json
+firebase-admin-sdk.json
+supabase-service-key.json
+backend/*.json
+backend/**/firebase*.json
+rpm-platform-a2c6c-firebase-adminsdk-fbsvc-72434573ed.json
+.env
+*.env
+firebase*.json
+*.firebase.json
+
+# Database dumps
+*.sql
+*.dump
+database/backup/
+
+# Logs and monitoring
+logs/
+*.log
+monitoring/
+sentry/
+
+# Generated deployment directories
+backups/
+training/
+performance-monitoring/
+maintenance/reports/
+maintenance/logs/
+
+# Temporary files
+tmp/
+temp/
+.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Supabase
+supabase/.branches
+supabase/.temp

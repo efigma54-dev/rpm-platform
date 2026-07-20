@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-bg-border;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bg-secondary;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-bg-border-light;
+  }
+
+  ::selection {
+    @apply bg-brand-muted text-brand-light;
+  }
+}
+
+@layer components {
+  /* Card variants */
+  .card {
+    @apply bg-bg-card border border-bg-border rounded-xl p-4;
+  }
+  .card-elevated {
+    @apply bg-bg-elevated border border-bg-border-light rounded-xl shadow-card;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-2xs font-medium;
+  }
+  .badge-success { @apply bg-success-muted text-success; }
+  .badge-warning { @apply bg-warning-muted text-warning; }
+  .badge-danger  { @apply bg-danger-muted  text-danger;  }
+  .badge-info    { @apply bg-info-muted    text-info;    }
+  .badge-brand   { @apply bg-brand-muted   text-brand-light; }
+
+  /* Vital live indicator */
+  .live-dot {
+    @apply relative inline-flex h-2 w-2;
+  }
+  .live-dot::before {
+    content: '';
+    @apply absolute inline-flex h-full w-full rounded-full bg-success opacity-75 animate-ping-slow;
+  }
+  .live-dot::after {
+    content: '';
+    @apply relative inline-flex h-2 w-2 rounded-full bg-success;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-light active:scale-95 shadow-brand;
+  }
+  .btn-secondary {
+    @apply btn bg-bg-elevated text-text-secondary border border-bg-border hover:border-brand hover:text-text-primary active:scale-95;
+  }
+  .btn-danger {
+    @apply btn bg-danger-muted text-danger border border-danger/20 hover:bg-danger hover:text-white active:scale-95;
+  }
+  .btn-ghost {
+    @apply btn text-text-secondary hover:bg-bg-elevated hover:text-text-primary active:scale-95;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full bg-bg-secondary border border-bg-border rounded-lg px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/30 transition-colors;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary transition-all duration-200 cursor-pointer;
+  }
+  .nav-item:hover {
+    @apply bg-bg-elevated text-text-primary;
+  }
+  .nav-item.active {
+    @apply bg-brand-muted text-brand-light;
+  }
+
+  /* Vital card glow based on status */
+  .vital-normal  { @apply border-bg-border; }
+  .vital-warning { @apply border-warning/40 shadow-warning; }
+  .vital-critical{ @apply border-danger/40  shadow-danger animate-pulse-slow; }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-light to-brand bg-clip-text text-transparent;
+  }
+  .bg-grid {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

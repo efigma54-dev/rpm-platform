@@ -1,0 +1,450 @@
+[
+  {
+    "code": "AR",
+    "name": "Argentina",
+    "dial_code": "+54",
+    "pattern": "^\\+54\\d{10}$",
+    "flag": "🇦🇷"
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "dial_code": "+61",
+    "pattern": "^\\+61\\d{9}$",
+    "flag": "🇦🇺"
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "dial_code": "+43",
+    "pattern": "^\\+43\\d{10}$",
+    "flag": "🇦🇹"
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "dial_code": "+880",
+    "pattern": "^\\+880\\d{10}$",
+    "flag": "🇧🇩"
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "dial_code": "+32",
+    "pattern": "^\\+32\\d{9}$",
+    "flag": "🇧🇪"
+  },
+  {
+    "code": "BT",
+    "name": "Bhutan",
+    "dial_code": "+975",
+    "pattern": "^\\+975\\d{8}$",
+    "flag": "🇧🇹"
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "dial_code": "+55",
+    "pattern": "^\\+55\\d{10,11}$",
+    "flag": "🇧🇷"
+  },
+  {
+    "code": "KH",
+    "name": "Cambodia",
+    "dial_code": "+855",
+    "pattern": "^\\+855\\d{9}$",
+    "flag": "🇰🇭"
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "dial_code": "+1",
+    "pattern": "^\\+1\\d{10}$",
+    "flag": "🇨🇦"
+  },
+  {
+    "code": "CL",
+    "name": "Chile",
+    "dial_code": "+56",
+    "pattern": "^\\+56\\d{9}$",
+    "flag": "🇨🇱"
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "dial_code": "+86",
+    "pattern": "^\\+86\\d{11}$",
+    "flag": "🇨🇳"
+  },
+  {
+    "code": "CO",
+    "name": "Colombia",
+    "dial_code": "+57",
+    "pattern": "^\\+57\\d{10}$",
+    "flag": "🇨🇴"
+  },
+  {
+    "code": "CZ",
+    "name": "Czech Republic",
+    "dial_code": "+420",
+    "pattern": "^\\+420\\d{9}$",
+    "flag": "🇨🇿"
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "dial_code": "+45",
+    "pattern": "^\\+45\\d{8}$",
+    "flag": "🇩🇰"
+  },
+  {
+    "code": "EG",
+    "name": "Egypt",
+    "dial_code": "+20",
+    "pattern": "^\\+20\\d{10}$",
+    "flag": "🇪🇬"
+  },
+  {
+    "code": "FJ",
+    "name": "Fiji",
+    "dial_code": "+679",
+    "pattern": "^\\+679\\d{7}$",
+    "flag": "🇫🇯"
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "dial_code": "+358",
+    "pattern": "^\\+358\\d{9}$",
+    "flag": "🇫🇮"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "dial_code": "+33",
+    "pattern": "^\\+33\\d{9}$",
+    "flag": "🇫🇷"
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "dial_code": "+49",
+    "pattern": "^\\+49\\d{10,11}$",
+    "flag": "🇩🇪"
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "dial_code": "+233",
+    "pattern": "^\\+233\\d{9}$",
+    "flag": "🇬🇭"
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "dial_code": "+30",
+    "pattern": "^\\+30\\d{10}$",
+    "flag": "🇬🇷"
+  },
+  {
+    "code": "HK",
+    "name": "Hong Kong",
+    "dial_code": "+852",
+    "pattern": "^\\+852\\d{8}$",
+    "flag": "🇭🇰"
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "dial_code": "+36",
+    "pattern": "^\\+36\\d{9}$",
+    "flag": "🇭🇺"
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "dial_code": "+91",
+    "pattern": "^\\+91\\d{10}$",
+    "flag": "🇮🇳"
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "dial_code": "+62",
+    "pattern": "^\\+62\\d{10}$",
+    "flag": "🇮🇩"
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "dial_code": "+353",
+    "pattern": "^\\+353\\d{9}$",
+    "flag": "🇮🇪"
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "dial_code": "+972",
+    "pattern": "^\\+972\\d{9}$",
+    "flag": "🇮🇱"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "dial_code": "+39",
+    "pattern": "^\\+39\\d{10}$",
+    "flag": "🇮🇹"
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "dial_code": "+81",
+    "pattern": "^\\+81\\d{10}$",
+    "flag": "🇯🇵"
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "dial_code": "+254",
+    "pattern": "^\\+254\\d{9}$",
+    "flag": "🇰🇪"
+  },
+  {
+    "code": "LA",
+    "name": "Laos",
+    "dial_code": "+856",
+    "pattern": "^\\+856\\d{9}$",
+    "flag": "🇱🇦"
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "dial_code": "+352",
+    "pattern": "^\\+352\\d{9}$",
+    "flag": "🇱🇺"
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "dial_code": "+60",
+    "pattern": "^\\+60\\d{9}$",
+    "flag": "🇲🇾"
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "dial_code": "+960",
+    "pattern": "^\\+960\\d{7}$",
+    "flag": "🇲🇻"
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "dial_code": "+52",
+    "pattern": "^\\+52\\d{10}$",
+    "flag": "🇲🇽"
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "dial_code": "+95",
+    "pattern": "^\\+95\\d{9}$",
+    "flag": "🇲🇲"
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "dial_code": "+977",
+    "pattern": "^\\+977\\d{10}$",
+    "flag": "🇳🇵"
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "dial_code": "+31",
+    "pattern": "^\\+31\\d{9}$",
+    "flag": "🇳🇱"
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "dial_code": "+64",
+    "pattern": "^\\+64\\d{9}$",
+    "flag": "🇳🇿"
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "dial_code": "+234",
+    "pattern": "^\\+234\\d{10}$",
+    "flag": "🇳🇬"
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "dial_code": "+47",
+    "pattern": "^\\+47\\d{8}$",
+    "flag": "🇳🇴"
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "dial_code": "+92",
+    "pattern": "^\\+92\\d{10}$",
+    "flag": "🇵🇰"
+  },
+  {
+    "code": "PE",
+    "name": "Peru",
+    "dial_code": "+51",
+    "pattern": "^\\+51\\d{9}$",
+    "flag": "🇵🇪"
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "dial_code": "+63",
+    "pattern": "^\\+63\\d{10}$",
+    "flag": "🇵🇭"
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "dial_code": "+48",
+    "pattern": "^\\+48\\d{9}$",
+    "flag": "🇵🇱"
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "dial_code": "+351",
+    "pattern": "^\\+351\\d{9}$",
+    "flag": "🇵🇹"
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "dial_code": "+7",
+    "pattern": "^\\+7\\d{10}$",
+    "flag": "🇷🇺"
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "dial_code": "+966",
+    "pattern": "^\\+966\\d{9}$",
+    "flag": "🇸🇦"
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "dial_code": "+65",
+    "pattern": "^\\+65\\d{8}$",
+    "flag": "🇸🇬"
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "dial_code": "+27",
+    "pattern": "^\\+27\\d{9}$",
+    "flag": "🇿🇦"
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "dial_code": "+82",
+    "pattern": "^\\+82\\d{10}$",
+    "flag": "🇰🇷"
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "dial_code": "+34",
+    "pattern": "^\\+34\\d{9}$",
+    "flag": "🇪🇸"
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "dial_code": "+94",
+    "pattern": "^\\+94\\d{9}$",
+    "flag": "🇱🇰"
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "dial_code": "+46",
+    "pattern": "^\\+46\\d{9}$",
+    "flag": "🇸🇪"
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "dial_code": "+41",
+    "pattern": "^\\+41\\d{9}$",
+    "flag": "🇨🇭"
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "dial_code": "+886",
+    "pattern": "^\\+886\\d{9}$",
+    "flag": "🇹🇼"
+  },
+  {
+    "code": "TZ",
+    "name": "Tanzania",
+    "dial_code": "+255",
+    "pattern": "^\\+255\\d{9}$",
+    "flag": "🇹🇿"
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "dial_code": "+66",
+    "pattern": "^\\+66\\d{9}$",
+    "flag": "🇹🇭"
+  },
+  {
+    "code": "TR",
+    "name": "Turkey",
+    "dial_code": "+90",
+    "pattern": "^\\+90\\d{10}$",
+    "flag": "🇹🇷"
+  },
+  {
+    "code": "UG",
+    "name": "Uganda",
+    "dial_code": "+256",
+    "pattern": "^\\+256\\d{9}$",
+    "flag": "🇺🇬"
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "dial_code": "+971",
+    "pattern": "^\\+971\\d{9}$",
+    "flag": "🇦🇪"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "dial_code": "+44",
+    "pattern": "^\\+44\\d{10}$",
+    "flag": "🇬🇧"
+  },
+  {
+    "code": "US",
+    "name": "United States",
+    "dial_code": "+1",
+    "pattern": "^\\+1\\d{10}$",
+    "flag": "🇺🇸"
+  },
+  {
+    "code": "VN",
+    "name": "Vietnam",
+    "dial_code": "+84",
+    "pattern": "^\\+84\\d{9}$",
+    "flag": "🇻🇳"
+  }
+]

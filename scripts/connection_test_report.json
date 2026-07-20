@@ -1,0 +1,107 @@
+{
+  "timestamp": 1778277142.6406665,
+  "connection_score": 36.36363636363637,
+  "services": {
+    "Supabase": {
+      "passed": 1,
+      "failed": 2,
+      "tests": [
+        {
+          "name": "Configuration",
+          "passed": true,
+          "details": "URL: https://demo.supabase.co"
+        },
+        {
+          "name": "HTTP Connection",
+          "passed": false,
+          "details": "Connection error: HTTPSConnectionPool(host='demo.supabase.co', port=443): Max retries exceeded with url: /rest/v1/ (Caused by NameResolutionError(\"HTTPSConnection(host='demo.supabase.co', port=443): Failed to resolve 'demo.supabase.co' ([Errno 11001] getaddrinfo failed)\"))"
+        },
+        {
+          "name": "Client Library",
+          "passed": false,
+          "details": "Client error: Invalid API key"
+        }
+      ]
+    },
+    "Firebase": {
+      "passed": 0,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "Configuration",
+          "passed": false,
+          "details": "Firebase project ID not configured"
+        }
+      ]
+    },
+    "API": {
+      "passed": 2,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "Health Endpoint",
+          "passed": true,
+          "details": "Status: healthy"
+        },
+        {
+          "name": "Documentation",
+          "passed": false,
+          "details": "Status: 404"
+        },
+        {
+          "name": "Security Endpoint",
+          "passed": true,
+          "details": "Security info accessible"
+        }
+      ]
+    },
+    "Frontend": {
+      "passed": 1,
+      "failed": 1,
+      "tests": [
+        {
+          "name": "Build Output",
+          "passed": false,
+          "details": "Frontend not built"
+        },
+        {
+          "name": "Dev Server",
+          "passed": true,
+          "details": "Dev server running"
+        }
+      ]
+    },
+    "Database": {
+      "passed": 0,
+      "failed": 2,
+      "tests": [
+        {
+          "name": "Schema File",
+          "passed": false,
+          "details": "supabase_schema.sql not found"
+        },
+        {
+          "name": "Migrations",
+          "passed": false,
+          "details": "No migrations folder found"
+        }
+      ]
+    }
+  },
+  "recommendations": [
+    "\ud83d\udd27 Fix Supabase issues: HTTP Connection, Client Library",
+    "\ud83d\udd27 Fix Firebase issues: Configuration",
+    "\ud83d\udd27 Fix API issues: Documentation",
+    "\ud83d\udd27 Fix Frontend issues: Build Output",
+    "\ud83d\udd27 Fix Database issues: Schema File, Migrations",
+    "\ud83d\udd11 Ensure all environment variables are properly configured",
+    "\ud83d\udd11 Verify API keys and credentials are correct",
+    "\ud83d\udd11 Test connections in production environment",
+    "\ud83d\udd11 Set up monitoring for service health",
+    "\ud83d\udd11 Implement retry logic for network requests",
+    "\ud83d\udd11 Add connection pooling for database",
+    "\ud83d\udd11 Configure proper timeouts for API calls"
+  ],
+  "tests_passed": 4,
+  "tests_failed": 7
+}

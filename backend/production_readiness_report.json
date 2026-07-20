@@ -1,0 +1,252 @@
+{
+  "timestamp": "2026-05-09T14:48:59.640953",
+  "target_url": "http://localhost:8000",
+  "readiness_status": "NOT_READY",
+  "summary": {
+    "total_checks": 34,
+    "passed": 10,
+    "failed": 24,
+    "critical_failures": 9,
+    "success_rate": 29.411764705882355
+  },
+  "results": [
+    {
+      "test": "Health Check - /health",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:21.826681"
+    },
+    {
+      "test": "Health Check - /api/monitoring/health",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:24.130996"
+    },
+    {
+      "test": "Health Check - /api/errors/health",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:26.435961"
+    },
+    {
+      "test": "API Endpoint - /api/v1/patients",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:28.760620"
+    },
+    {
+      "test": "API Endpoint - /api/v1/doctors",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:31.078812"
+    },
+    {
+      "test": "API Endpoint - /api/v1/appointments",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:33.403276"
+    },
+    {
+      "test": "API Endpoint - /api/v1/vitals",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:35.723962"
+    },
+    {
+      "test": "API Endpoint - /api/monitoring/metrics",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:38.029934"
+    },
+    {
+      "test": "API Endpoint - /api/monitoring/analytics",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:40.349068"
+    },
+    {
+      "test": "API Endpoint - /api/errors/statistics",
+      "passed": false,
+      "details": "Connection failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:42.649735"
+    },
+    {
+      "test": "Environment Variable - SUPABASE_URL",
+      "passed": false,
+      "details": "Not set",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:42.659221"
+    },
+    {
+      "test": "Environment Variable - SUPABASE_SERVICE_KEY",
+      "passed": false,
+      "details": "Not set",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:42.659686"
+    },
+    {
+      "test": "Environment Variable - FIREBASE_PROJECT_ID",
+      "passed": false,
+      "details": "Not set",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:42.660105"
+    },
+    {
+      "test": "Environment Variable - FIREBASE_RECAPTCHA_SITE_KEY",
+      "passed": false,
+      "details": "Not set",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:42.660499"
+    },
+    {
+      "test": "Environment Variable - FIREBASE_RECAPTCHA_SECRET_KEY",
+      "passed": false,
+      "details": "Not set",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:42.661263"
+    },
+    {
+      "test": "Environment Variable - APP_ENV",
+      "passed": false,
+      "details": "Not set",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:42.661467"
+    },
+    {
+      "test": "Environment Variable - SECRET_KEY",
+      "passed": false,
+      "details": "Not set",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:42.661765"
+    },
+    {
+      "test": "Production Mode",
+      "passed": false,
+      "details": "APP_ENV=development",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:42.662887"
+    },
+    {
+      "test": "Debug Mode",
+      "passed": true,
+      "details": "Debug disabled (production)",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:42.666287"
+    },
+    {
+      "test": "Allowed Origins",
+      "passed": true,
+      "details": "No localhost origins found",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:42.666965"
+    },
+    {
+      "test": "Firebase Configuration",
+      "passed": false,
+      "details": "Verification failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:44.975131"
+    },
+    {
+      "test": "Database Connection",
+      "passed": true,
+      "details": "Connection established",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:44.989787"
+    },
+    {
+      "test": "Security Headers",
+      "passed": false,
+      "details": "Check failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:47.299084"
+    },
+    {
+      "test": "SSL Configuration",
+      "passed": false,
+      "details": "HTTP only (HTTPS required for production)",
+      "critical": true,
+      "timestamp": "2026-05-09T14:48:47.302783"
+    },
+    {
+      "test": "Monitoring - /api/monitoring/metrics",
+      "passed": false,
+      "details": "Failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:49.604885"
+    },
+    {
+      "test": "Monitoring - /api/monitoring/analytics",
+      "passed": false,
+      "details": "Failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:51.937034"
+    },
+    {
+      "test": "Monitoring - /api/errors/statistics",
+      "passed": false,
+      "details": "Failed: Cannot connect to host localhost:8000 ssl:default ",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:54.238709"
+    },
+    {
+      "test": "Dependency - fastapi",
+      "passed": true,
+      "details": "Installed",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:55.553509"
+    },
+    {
+      "test": "Dependency - uvicorn",
+      "passed": true,
+      "details": "Installed",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:55.822256"
+    },
+    {
+      "test": "Dependency - firebase-admin",
+      "passed": true,
+      "details": "Installed",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:57.684315"
+    },
+    {
+      "test": "Dependency - supabase",
+      "passed": true,
+      "details": "Installed",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:59.387495"
+    },
+    {
+      "test": "Dependency - psutil",
+      "passed": true,
+      "details": "Installed",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:59.606538"
+    },
+    {
+      "test": "Dependency - pydantic",
+      "passed": true,
+      "details": "Installed",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:59.606793"
+    },
+    {
+      "test": "Dependency - python-multipart",
+      "passed": true,
+      "details": "Installed",
+      "critical": false,
+      "timestamp": "2026-05-09T14:48:59.607488"
+    }
+  ]
+}

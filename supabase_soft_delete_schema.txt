@@ -1,0 +1,175 @@
+-- ================================================
+-- Supabase Soft Delete Schema
+-- Execute this in Supabase SQL Editor after main schema
+-- ================================================
+
+-- Add soft delete columns to all main tables
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+ALTER TABLE doctors ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+ALTER TABLE appointments ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+ALTER TABLE vitals ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+ALTER TABLE alerts ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+
+-- Create indexes for soft delete queries
+CREATE INDEX IF NOT EXISTS idx_patients_deleted_at ON patients(deleted_at) WHERE deleted_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_doctors_deleted_at ON doctors(deleted_at) WHERE deleted_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_appointments_deleted_at ON appointments(deleted_at) WHERE deleted_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_vitals_deleted_at ON vitals(deleted_at) WHERE deleted_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_alerts_deleted_at ON alerts(deleted_at) WHERE deleted_at IS NULL;
+
+-- Update RLS policies to respect soft deletes
+-- Drop existing policies
+DROP POLICY IF EXISTS "Users can view patients" ON patients;
+DROP POLICY IF EXISTS "Users can insert patients" ON patients;
+DROP POLICY IF EXISTS "Users can update patients" ON patients;
+
+-- Recreate policies with soft delete support
+CREATE POLICY "Users can view patients" ON patients FOR SELECT 
+USING (auth.role() = 'authenticated' AND deleted_at IS NULL);
+
+CREATE POLICY "Users can insert patients" ON patients FOR INSERT 
+WITH CHECK (auth.role() = 'authenticated' AND deleted_at IS NULL);
+
+CREATE POLICY "Users can update patients" ON patients FOR UPDATE 
+USING (auth.role() = 'authenticated' AND deleted_at IS NULL);
+
+-- Similar updates for other tables
+DROP POLICY IF EXISTS "Users can view doctors" ON doctors;
+DROP POLICY IF EXISTS "Users can insert doctors" ON doctors;
+DROP POLICY IF EXISTS "Users can update doctors" ON doctors;
+
+CREATE POLICY "Users can view doctors" ON doctors FOR SELECT 
+USING (auth.role() = 'authenticated' AND deleted_at IS NULL);
+
+CREATE POLICY "Users can insert doctors" ON doctors FOR INSERT 
+WITH CHECK (auth.role() = 'authenticated' AND deleted_at IS NULL);
+
+CREATE POLICY "Users can update doctors" ON doctors FOR UPDATE 
+USING (auth.role() = 'authenticated' AND deleted_at IS NULL);
+
+-- Functions for soft delete operations
+CREATE OR REPLACE FUNCTION soft_delete_patient(patient_uuid UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE patients 
+    SET deleted_at = NOW() 
+    WHERE id = patient_uuid AND deleted_at IS NULL;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION soft_delete_doctor(doctor_uuid UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE doctors 
+    SET deleted_at = NOW() 
+    WHERE id = doctor_uuid AND deleted_at IS NULL;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION soft_delete_appointment(appointment_uuid UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE appointments 
+    SET deleted_at = NOW() 
+    WHERE id = appointment_uuid AND deleted_at IS NULL;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION soft_delete_alert(alert_uuid UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE alerts 
+    SET deleted_at = NOW() 
+    WHERE id = alert_uuid AND deleted_at IS NULL;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Function to restore soft deleted records
+CREATE OR REPLACE FUNCTION restore_patient(patient_uuid UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE patients 
+    SET deleted_at = NULL 
+    WHERE id = patient_uuid AND deleted_at IS NOT NULL;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION restore_doctor(doctor_uuid UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE doctors 
+    SET deleted_at = NULL 
+    WHERE id = doctor_uuid AND deleted_at IS NOT NULL;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION restore_appointment(appointment_uuid UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE appointments 
+    SET deleted_at = NULL 
+    WHERE id = appointment_uuid AND deleted_at IS NOT NULL;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION restore_alert(alert_uuid UUID)
+RETURNS BOOLEAN AS $$
+BEGIN
+    UPDATE alerts 
+    SET deleted_at = NULL 
+    WHERE id = alert_uuid AND deleted_at IS NOT NULL;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Views that automatically exclude soft-deleted records
+CREATE OR REPLACE VIEW active_patients AS
+SELECT * FROM patients WHERE deleted_at IS NULL;
+
+CREATE OR REPLACE VIEW active_doctors AS
+SELECT * FROM doctors WHERE deleted_at IS NULL;
+
+CREATE OR REPLACE VIEW active_appointments AS
+SELECT * FROM appointments WHERE deleted_at IS NULL;
+
+CREATE OR REPLACE VIEW active_vitals AS
+SELECT * FROM vitals WHERE deleted_at IS NULL;
+
+CREATE OR REPLACE VIEW active_alerts AS
+SELECT * FROM alerts WHERE deleted_at IS NULL;
+
+-- Create RLS policies for views
+ALTER VIEW active_patients OWNER TO postgres;
+ALTER VIEW active_doctors OWNER TO postgres;
+ALTER VIEW active_appointments OWNER TO postgres;
+ALTER VIEW active_vitals OWNER TO postgres;
+ALTER VIEW active_alerts OWNER TO postgres;
+
+-- Grant permissions on views
+GRANT SELECT ON active_patients TO authenticated;
+GRANT SELECT ON active_doctors TO authenticated;
+GRANT SELECT ON active_appointments TO authenticated;
+GRANT SELECT ON active_vitals TO authenticated;
+GRANT SELECT ON active_alerts TO authenticated;
+
+-- Verification queries
+SELECT column_name, data_type, is_nullable 
+FROM information_schema.columns 
+WHERE table_name = 'patients' AND column_name = 'deleted_at';
+
+SELECT 'Soft delete schema created successfully!' as result;

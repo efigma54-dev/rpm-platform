@@ -1,0 +1,446 @@
+{
+  "health_endpoint": {
+    "test_name": "Health Endpoint",
+    "total_requests": 50,
+    "successful_requests": 50,
+    "failed_requests": 0,
+    "success_rate_percent": 100.0,
+    "response_time_ms": {
+      "average": 1878.3390092849731,
+      "median": 1967.4854278564453,
+      "min": 1548.8507747650146,
+      "max": 1997.9798793792725,
+      "p95": 1996.8826532363892,
+      "p99": 1997.9798793792725
+    },
+    "requests_per_second": 435.79901084742943,
+    "errors": []
+  },
+  "api_endpoints": [
+    {
+      "test_name": "API - /api/v1/patients",
+      "total_requests": 15,
+      "successful_requests": 0,
+      "failed_requests": 15,
+      "success_rate_percent": 0.0,
+      "response_time_ms": {
+        "average": 0,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "requests_per_second": 6241.523809523809,
+      "errors": [
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "test_name": "API - /api/v1/doctors",
+      "total_requests": 15,
+      "successful_requests": 0,
+      "failed_requests": 15,
+      "success_rate_percent": 0.0,
+      "response_time_ms": {
+        "average": 0,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "requests_per_second": 7961.852695520121,
+      "errors": [
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "test_name": "API - /api/v1/appointments",
+      "total_requests": 15,
+      "successful_requests": 0,
+      "failed_requests": 15,
+      "success_rate_percent": 0.0,
+      "response_time_ms": {
+        "average": 0,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "requests_per_second": 1387.402915297594,
+      "errors": [
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        },
+        {
+          "error": "Unknown error",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "test_name": "API - /api/v1/vitals",
+      "total_requests": 15,
+      "successful_requests": 15,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 262.9460334777832,
+        "median": 344.8755741119385,
+        "min": 118.84498596191406,
+        "max": 371.6878890991211,
+        "p95": 371.6878890991211,
+        "p99": 371.6878890991211
+      },
+      "requests_per_second": 8498.52222072133,
+      "errors": []
+    }
+  ],
+  "stress_load": [
+    {
+      "test_name": "Stress - 10 users",
+      "total_requests": 50,
+      "successful_requests": 50,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 322.7261781692505,
+        "median": 276.9123315811157,
+        "min": 124.29451942443848,
+        "max": 467.5416946411133,
+        "p95": 461.0032320022583,
+        "p99": 467.5416946411133
+      },
+      "requests_per_second": 12229.717751341264,
+      "errors": []
+    },
+    {
+      "test_name": "Stress - 25 users",
+      "total_requests": 100,
+      "successful_requests": 100,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 660.0411152839661,
+        "median": 620.6142902374268,
+        "min": 163.6207103729248,
+        "max": 1245.8076477050781,
+        "p95": 1236.6480231285095,
+        "p99": 1245.8076477050781
+      },
+      "requests_per_second": 5865.339113410711,
+      "errors": []
+    },
+    {
+      "test_name": "Stress - 50 users",
+      "total_requests": 150,
+      "successful_requests": 150,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 826.0944239298502,
+        "median": 990.1753664016724,
+        "min": 146.96693420410156,
+        "max": 1242.6865100860596,
+        "p95": 1210.1189255714417,
+        "p99": 1226.622188091278
+      },
+      "requests_per_second": 4296.151429898118,
+      "errors": []
+    },
+    {
+      "test_name": "Stress - 100 users",
+      "total_requests": 200,
+      "successful_requests": 200,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 1070.0058317184448,
+        "median": 1134.8425149917603,
+        "min": 220.45445442199707,
+        "max": 1428.218126296997,
+        "p95": 1427.216637134552,
+        "p99": 1428.0681896209717
+      },
+      "requests_per_second": 7168.892611140547,
+      "errors": []
+    }
+  ],
+  "sustained_load": {
+    "test_name": "Sustained Load",
+    "total_requests": 550,
+    "successful_requests": 550,
+    "failed_requests": 0,
+    "success_rate_percent": 100.0,
+    "response_time_ms": {
+      "average": 67.2962999343872,
+      "median": 46.741604804992676,
+      "min": 9.344816207885742,
+      "max": 310.14490127563477,
+      "p95": 196.88175916671753,
+      "p99": 293.8217258453369
+    },
+    "requests_per_second": 9.255810016223196,
+    "errors": []
+  },
+  "memory_usage": [
+    {
+      "test_name": "Memory Test 1",
+      "total_requests": 100,
+      "successful_requests": 100,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 804.3000173568726,
+        "median": 864.9847507476807,
+        "min": 167.46068000793457,
+        "max": 1050.3289699554443,
+        "p95": 1033.7239861488342,
+        "p99": 1050.3289699554443
+      },
+      "requests_per_second": 6644.231469894024,
+      "errors": []
+    },
+    {
+      "test_name": "Memory Test 2",
+      "total_requests": 100,
+      "successful_requests": 100,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 381.66126012802124,
+        "median": 364.0397787094116,
+        "min": 128.44085693359375,
+        "max": 547.3504066467285,
+        "p95": 529.4124960899353,
+        "p99": 547.3504066467285
+      },
+      "requests_per_second": 5101.31841401119,
+      "errors": []
+    },
+    {
+      "test_name": "Memory Test 3",
+      "total_requests": 100,
+      "successful_requests": 100,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 1584.345531463623,
+        "median": 1726.189374923706,
+        "min": 202.83794403076172,
+        "max": 2077.5504112243652,
+        "p95": 2074.41965341568,
+        "p99": 2077.5504112243652
+      },
+      "requests_per_second": 5938.837522123894,
+      "errors": []
+    },
+    {
+      "test_name": "Memory Test 4",
+      "total_requests": 100,
+      "successful_requests": 100,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 1049.3753361701965,
+        "median": 1097.5651741027832,
+        "min": 236.1471652984619,
+        "max": 1476.4957427978516,
+        "p95": 1451.3646841049194,
+        "p99": 1476.4957427978516
+      },
+      "requests_per_second": 6067.88478509324,
+      "errors": []
+    },
+    {
+      "test_name": "Memory Test 5",
+      "total_requests": 100,
+      "successful_requests": 100,
+      "failed_requests": 0,
+      "success_rate_percent": 100.0,
+      "response_time_ms": {
+        "average": 1271.957859992981,
+        "median": 1365.3393983840942,
+        "min": 187.42656707763672,
+        "max": 1701.767921447754,
+        "p95": 1688.6857628822327,
+        "p99": 1701.767921447754
+      },
+      "requests_per_second": 2580.8083977873357,
+      "errors": []
+    }
+  ]
+}

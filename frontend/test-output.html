@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediPulse Platform Test</title>
+  <style>
+    body {
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #0D0F14;
+      color: #F1F5F9;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #7C5CFC;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #F1F5F9;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .test-section {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .css-test {
+      background-color: #1E2235;
+    }
+
+    .browser-test {
+      background-color: #181C28;
+    }
+
+    .app-test {
+      background-color: #10D9A4;
+    }
+
+    .troubleshooting {
+      background-color: #F59E0B;
+    }
+
+    .next-steps {
+      background-color: #EF4444;
+    }
+
+    p {
+      color: #FFFFFF;
+      line-height: 1.5;
+    }
+
+    .inner-box {
+      background-color: #0D0F14;
+      color: #F1F5F9;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+
+    a {
+      color: #7C5CFC;
+      text-decoration: underline;
+    }
+
+    ol {
+      color: #FFFFFF;
+      line-height: 1.5;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>MediPulse Platform Test</h1>
+    <h2>Frontend Application Status</h2>
+
+    <div class="test-section css-test">
+      <h3>✅ CSS Variables Test</h3>
+      <p>
+        If you can see this section with proper styling (dark background, colored text), then CSS variables are working
+        correctly.
+      </p>
+      <div class="inner-box">
+        <strong>CSS Variables Working:</strong> Custom properties applied correctly
+      </div>
+    </div>
+
+    <div class="test-section browser-test">
+      <h3>⚠️ Browser Test</h3>
+      <p>
+        Check browser console (F12) for any JavaScript errors or network issues.
+      </p>
+    </div>
+
+    <div class="test-section app-test">
+      <h3>🔧 Application Test</h3>
+      <p>
+        Try accessing the main application at: <a href="http://localhost:5173/">http://localhost:5173/</a>
+      </p>
+      <p>
+        Expected: Dark theme, visible navigation, working components, and styled content.
+      </p>
+    </div>
+
+    <div class="test-section troubleshooting">
+      <h3>📋 Troubleshooting Steps</h3>
+      <ol>
+        <li>Clear browser cache (Ctrl+Shift+R)</li>
+        <li>Check browser console for errors (F12)</li>
+        <li>Verify network tab shows successful asset loading</li>
+        <li>Try different browser if issues persist</li>
+        <li>Check environment variables are set correctly</li>
+      </ol>
+    </div>
+
+    <div class="test-section next-steps">
+      <h3>🚀 Next Steps</h3>
+      <p>
+        If all tests pass, the application is ready for production deployment.
+      </p>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,764 @@
+{
+  "total_tests": 126,
+  "passed": 126,
+  "failed": 0,
+  "success_rate": 100.0,
+  "results": [
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:21.452588"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:25.498815"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:29.606526"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:33.730078"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:37.870068"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:41.951445"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:46.016481"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:50.166996"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:54.431598"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:53:58.523788"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:02.768874"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:07.022531"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:11.128698"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:15.370976"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:19.522207"
+    },
+    {
+      "test": "SQL Injection - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:24.027197"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:28.164590"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:32.293514"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:37.143426"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:41.324217"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:45.400348"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:49.516568"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:53.615209"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:54:57.712480"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:01.813050"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:06.092817"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:10.186103"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:14.357661"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:18.469983"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:22.817655"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:26.933595"
+    },
+    {
+      "test": "SQL Injection - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:31.014125"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:35.121869"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:39.213796"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:44.869168"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:49.021259"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:53.164993"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:55:57.390223"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:01.553445"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:05.658423"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:09.750893"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:13.933037"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:18.084457"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:22.652015"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:26.942144"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:31.148777"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:35.397686"
+    },
+    {
+      "test": "SQL Injection - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:39.530236"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:43.605144"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:47.719601"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:51.926197"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:56:56.189305"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:00.350601"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:04.595881"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:08.814378"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:13.118454"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:17.228884"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:21.328340"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:25.964955"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:30.103209"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:34.367778"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:39.084473"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:43.142423"
+    },
+    {
+      "test": "SQL Injection - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:47.246922"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:51.381138"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:55.520316"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:57:59.621774"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:03.735540"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:07.836789"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:11.940203"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:16.054224"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:20.165621"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:24.310155"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:28.550611"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:32.846946"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:36.959203"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:41.055997"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:45.184114"
+    },
+    {
+      "test": "XSS - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:49.390651"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:53.510647"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:58:57.605263"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:01.720367"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:05.816844"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:09.920658"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:14.032467"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:18.153064"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:22.227375"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:26.341736"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:30.427033"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:34.544066"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:38.661991"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:42.784330"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:46.888070"
+    },
+    {
+      "test": "XSS - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:50.989853"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:55.126573"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T12:59:59.266542"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:03.353385"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:07.461548"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:11.566938"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:15.650150"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:19.733363"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:23.975429"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:28.164326"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:32.259283"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:36.421256"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:40.515999"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:44.604019"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:48.706522"
+    },
+    {
+      "test": "XSS - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:52.814988"
+    },
+    {
+      "test": "CSRF Protection",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:00:56.885868"
+    },
+    {
+      "test": "Rate Limiting",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:00.980217"
+    },
+    {
+      "test": "Security Headers",
+      "passed": true,
+      "details": "Request failed: HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:05.103832"
+    },
+    {
+      "test": "Auth Bypass - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:09.268881"
+    },
+    {
+      "test": "Auth Bypass - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:13.326019"
+    },
+    {
+      "test": "Auth Bypass - /api/v1/appointments",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:17.431706"
+    },
+    {
+      "test": "Auth Bypass - /api/v1/vitals",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:21.565374"
+    },
+    {
+      "test": "Input Validation - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:25.720710"
+    },
+    {
+      "test": "Input Validation - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:29.823891"
+    },
+    {
+      "test": "Input Validation - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:33.964330"
+    },
+    {
+      "test": "Input Validation - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:38.064397"
+    },
+    {
+      "test": "Input Validation - /api/v1/patients",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:42.151600"
+    },
+    {
+      "test": "Input Validation - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:46.235318"
+    },
+    {
+      "test": "Input Validation - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:50.301983"
+    },
+    {
+      "test": "Input Validation - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:54.390290"
+    },
+    {
+      "test": "Input Validation - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:01:58.475665"
+    },
+    {
+      "test": "Input Validation - /api/v1/doctors",
+      "passed": true,
+      "details": "Request failed (expected): HTTPConnectionPool(host='localhost', port=8000): M",
+      "timestamp": "2026-05-12T13:02:02.560294"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "monitoring": {
+    "enabled": true,
+    "log_level": "INFO",
+    "metrics_collection": true,
+    "alerting": {
+      "enabled": true,
+      "email_notifications": true,
+      "slack_webhook": "",
+      "thresholds": {
+        "error_rate": 0.05,
+        "response_time": 2000,
+        "memory_usage": 0.85,
+        "cpu_usage": 0.8,
+        "disk_usage": 0.9
+      }
+    },
+    "health_checks": {
+      "interval": 60,
+      "endpoints": [
+        "/api/health",
+        "/api/firebase/complete/health",
+        "/api/auth/status"
+      ]
+    },
+    "performance_metrics": {
+      "track_database_queries": true,
+      "track_api_response_times": true,
+      "track_user_sessions": true,
+      "track_error_rates": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "rpm-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remote Patient Monitoring Platform",
+  "scripts": {
+    "frontend": "cd frontend && npm run dev",
+    "backend": "cd backend && uvicorn app.main:app --reload --port 8000",
+    "dev": "concurrently \"npm run frontend\" \"npm run backend\"",
+    "install:all": "cd frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "deploy:frontend": "cd frontend && npx vercel --prod",
+    "deploy:backend": "echo 'Deploy backend via Render.com dashboard'",
+    "deploy:all": "npm run deploy:frontend && npm run deploy:backend",
+    "test": "cd frontend && npm run build && cd backend && python -m pytest",
+    "health": "curl http://localhost:8000/health && echo 'Backend healthy'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/efigma54-dev/rpm-platform.git"
+  },
+  "keywords": [
+    "healthcare",
+    "remote-monitoring",
+    "patient-care",
+    "react",
+    "fastapi",
+    "supabase",
+    "firebase"
+  ],
+  "author": "MediPulse Team",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/ssr": "^0.10.3",
+    "@supabase/supabase-js": "^2.105.4"
+  }
+}

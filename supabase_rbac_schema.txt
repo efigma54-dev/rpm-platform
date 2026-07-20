@@ -1,0 +1,387 @@
+-- ================================================
+-- Supabase RBAC (Role-Based Access Control) Schema
+-- Execute this in Supabase SQL Editor after main schema
+-- ================================================
+
+-- Create user roles table
+CREATE TABLE IF NOT EXISTS user_roles (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+    role_name TEXT NOT NULL CHECK (role_name IN ('admin', 'doctor', 'nurse', 'patient', 'auditor')),
+    assigned_by UUID REFERENCES auth.users(id),
+    assigned_at TIMESTAMPTZ DEFAULT NOW(),
+    expires_at TIMESTAMPTZ,
+    is_active BOOLEAN DEFAULT true,
+    metadata JSONB,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    
+    UNIQUE(user_id, role_name)
+);
+
+-- Create permissions table
+CREATE TABLE IF NOT EXISTS permissions (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    name TEXT NOT NULL UNIQUE,
+    description TEXT,
+    resource TEXT NOT NULL,
+    action TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Create role_permissions junction table
+CREATE TABLE IF NOT EXISTS role_permissions (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    role_name TEXT NOT NULL,
+    permission_id UUID REFERENCES permissions(id) ON DELETE CASCADE,
+    granted_by UUID REFERENCES auth.users(id),
+    granted_at TIMESTAMPTZ DEFAULT NOW(),
+    
+    UNIQUE(role_name, permission_id)
+);
+
+-- Create indexes for RBAC tables
+CREATE INDEX IF NOT EXISTS idx_user_roles_user_id ON user_roles(user_id);
+CREATE INDEX IF NOT EXISTS idx_user_roles_role_name ON user_roles(role_name);
+CREATE INDEX IF NOT EXISTS idx_user_roles_active ON user_roles(is_active, expires_at);
+CREATE INDEX IF NOT EXISTS idx_role_permissions_role ON role_permissions(role_name);
+CREATE INDEX IF NOT EXISTS idx_permissions_resource_action ON permissions(resource, action);
+
+-- Enable RLS on RBAC tables
+ALTER TABLE user_roles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE permissions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE role_permissions ENABLE ROW LEVEL SECURITY;
+
+-- RLS policies for user_roles
+CREATE POLICY "Users can view own roles" ON user_roles FOR SELECT 
+USING (auth.role() = 'authenticated' AND user_id = auth.uid());
+
+CREATE POLICY "Admins can view all roles" ON user_roles FOR SELECT 
+USING (
+    auth.role() = 'authenticated' AND 
+    EXISTS (
+        SELECT 1 FROM user_roles ur 
+        WHERE ur.user_id = auth.uid() 
+        AND ur.role_name = 'admin' 
+        AND ur.is_active = true
+    )
+);
+
+CREATE POLICY "Admins can manage roles" ON user_roles FOR ALL 
+USING (
+    auth.role() = 'authenticated' AND 
+    EXISTS (
+        SELECT 1 FROM user_roles ur 
+        WHERE ur.user_id = auth.uid() 
+        AND ur.role_name = 'admin' 
+        AND ur.is_active = true
+    )
+);
+
+-- RLS policies for permissions
+CREATE POLICY "Authenticated users can view permissions" ON permissions FOR SELECT 
+USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Admins can manage permissions" ON permissions FOR ALL 
+USING (
+    auth.role() = 'authenticated' AND 
+    EXISTS (
+        SELECT 1 FROM user_roles ur 
+        WHERE ur.user_id = auth.uid() 
+        AND ur.role_name = 'admin' 
+        AND ur.is_active = true
+    )
+);
+
+-- RLS policies for role_permissions
+CREATE POLICY "Authenticated users can view role permissions" ON role_permissions FOR SELECT 
+USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Admins can manage role permissions" ON role_permissions FOR ALL 
+USING (
+    auth.role() = 'authenticated' AND 
+    EXISTS (
+        SELECT 1 FROM user_roles ur 
+        WHERE ur.user_id = auth.uid() 
+        AND ur.role_name = 'admin' 
+        AND ur.is_active = true
+    )
+);
+
+-- Insert default permissions
+INSERT INTO permissions (name, description, resource, action) VALUES
+-- Patient permissions
+('view_own_patient_data', 'View own patient data', 'patients', 'read_own'),
+('view_all_patients', 'View all patient data', 'patients', 'read_all'),
+('create_patient', 'Create new patient records', 'patients', 'create'),
+('update_patient', 'Update patient records', 'patients', 'update'),
+('delete_patient', 'Delete patient records', 'patients', 'delete'),
+
+-- Doctor permissions
+('view_own_doctor_data', 'View own doctor data', 'doctors', 'read_own'),
+('view_all_doctors', 'View all doctor data', 'doctors', 'read_all'),
+('create_doctor', 'Create new doctor records', 'doctors', 'create'),
+('update_doctor', 'Update doctor records', 'doctors', 'update'),
+('delete_doctor', 'Delete doctor records', 'doctors', 'delete'),
+
+-- Appointment permissions
+('view_own_appointments', 'View own appointments', 'appointments', 'read_own'),
+('view_all_appointments', 'View all appointments', 'appointments', 'read_all'),
+('create_appointment', 'Create appointments', 'appointments', 'create'),
+('update_appointment', 'Update appointments', 'appointments', 'update'),
+('delete_appointment', 'Delete appointments', 'appointments', 'delete'),
+
+-- Vitals permissions
+('view_vitals', 'View vital signs', 'vitals', 'read'),
+('record_vitals', 'Record vital signs', 'vitals', 'create'),
+('update_vitals', 'Update vital signs', 'vitals', 'update'),
+
+-- Alerts permissions
+('view_alerts', 'View alerts', 'alerts', 'read'),
+('create_alert', 'Create alerts', 'alerts', 'create'),
+('acknowledge_alert', 'Acknowledge alerts', 'alerts', 'update'),
+('resolve_alert', 'Resolve alerts', 'alerts', 'update'),
+
+-- Admin permissions
+('manage_users', 'Manage user accounts', 'users', 'manage'),
+('manage_roles', 'Manage user roles', 'roles', 'manage'),
+('view_audit_logs', 'View audit logs', 'audit_logs', 'read'),
+('system_config', 'System configuration', 'system', 'configure'),
+
+-- Nurse permissions
+('view_assigned_patients', 'View assigned patients', 'patients', 'read_assigned'),
+('update_assigned_patients', 'Update assigned patients', 'patients', 'update_assigned'),
+('record_patient_vitals', 'Record patient vitals', 'vitals', 'create')
+
+ON CONFLICT (name) DO NOTHING;
+
+-- Assign default permissions to roles
+INSERT INTO role_permissions (role_name, permission_id, granted_by)
+SELECT 'admin', p.id, auth.uid()
+FROM permissions p
+WHERE p.name IN (
+    'view_all_patients', 'create_patient', 'update_patient', 'delete_patient',
+    'view_all_doctors', 'create_doctor', 'update_doctor', 'delete_doctor',
+    'view_all_appointments', 'create_appointment', 'update_appointment', 'delete_appointment',
+    'view_vitals', 'record_vitals', 'update_vitals',
+    'view_alerts', 'create_alert', 'acknowledge_alert', 'resolve_alert',
+    'manage_users', 'manage_roles', 'view_audit_logs', 'system_config'
+)
+ON CONFLICT (role_name, permission_id) DO NOTHING;
+
+INSERT INTO role_permissions (role_name, permission_id, granted_by)
+SELECT 'doctor', p.id, auth.uid()
+FROM permissions p
+WHERE p.name IN (
+    'view_all_patients', 'create_patient', 'update_patient',
+    'view_all_doctors', 'create_doctor', 'update_doctor',
+    'view_all_appointments', 'create_appointment', 'update_appointment',
+    'view_vitals', 'record_vitals', 'update_vitals',
+    'view_alerts', 'create_alert', 'acknowledge_alert', 'resolve_alert'
+)
+ON CONFLICT (role_name, permission_id) DO NOTHING;
+
+INSERT INTO role_permissions (role_name, permission_id, granted_by)
+SELECT 'nurse', p.id, auth.uid()
+FROM permissions p
+WHERE p.name IN (
+    'view_assigned_patients', 'update_assigned_patients',
+    'view_all_appointments', 'create_appointment', 'update_appointment',
+    'view_vitals', 'record_vitals',
+    'view_alerts', 'create_alert', 'acknowledge_alert'
+)
+ON CONFLICT (role_name, permission_id) DO NOTHING;
+
+INSERT INTO role_permissions (role_name, permission_id, granted_by)
+SELECT 'patient', p.id, auth.uid()
+FROM permissions p
+WHERE p.name IN (
+    'view_own_patient_data', 'view_own_appointments'
+)
+ON CONFLICT (role_name, permission_id) DO NOTHING;
+
+INSERT INTO role_permissions (role_name, permission_id, granted_by)
+SELECT 'auditor', p.id, auth.uid()
+FROM permissions p
+WHERE p.name IN (
+    'view_all_patients', 'view_all_doctors', 'view_all_appointments',
+    'view_vitals', 'view_alerts', 'view_audit_logs'
+)
+ON CONFLICT (role_name, permission_id) DO NOTHING;
+
+-- RBAC Functions
+CREATE OR REPLACE FUNCTION assign_role(
+    p_user_id UUID,
+    p_role_name TEXT,
+    p_assigned_by UUID DEFAULT auth.uid(),
+    p_expires_at TIMESTAMPTZ DEFAULT NULL
+)
+RETURNS BOOLEAN AS $$
+BEGIN
+    -- Check if assigner has admin role
+    IF NOT EXISTS (
+        SELECT 1 FROM user_roles 
+        WHERE user_id = p_assigned_by 
+        AND role_name = 'admin' 
+        AND is_active = true
+    ) THEN
+        RAISE EXCEPTION 'Only admins can assign roles';
+    END IF;
+    
+    INSERT INTO user_roles (user_id, role_name, assigned_by, expires_at)
+    VALUES (p_user_id, p_role_name, p_assigned_by, p_expires_at)
+    ON CONFLICT (user_id, role_name) 
+    DO UPDATE SET 
+        assigned_by = p_assigned_by,
+        assigned_at = NOW(),
+        expires_at = p_expires_at,
+        is_active = true;
+    
+    RETURN TRUE;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION remove_role(
+    p_user_id UUID,
+    p_role_name TEXT,
+    p_removed_by UUID DEFAULT auth.uid()
+)
+RETURNS BOOLEAN AS $$
+BEGIN
+    -- Check if remover has admin role
+    IF NOT EXISTS (
+        SELECT 1 FROM user_roles 
+        WHERE user_id = p_removed_by 
+        AND role_name = 'admin' 
+        AND is_active = true
+    ) THEN
+        RAISE EXCEPTION 'Only admins can remove roles';
+    END IF;
+    
+    UPDATE user_roles 
+    SET is_active = false 
+    WHERE user_id = p_user_id 
+    AND role_name = p_role_name;
+    
+    RETURN FOUND;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION has_permission(
+    p_user_id UUID,
+    p_resource TEXT,
+    p_action TEXT
+)
+RETURNS BOOLEAN AS $$
+BEGIN
+    RETURN EXISTS (
+        SELECT 1 
+        FROM user_roles ur
+        JOIN role_permissions rp ON ur.role_name = rp.role_name
+        JOIN permissions p ON rp.permission_id = p.id
+        WHERE ur.user_id = p_user_id
+        AND ur.is_active = true
+        AND (ur.expires_at IS NULL OR ur.expires_at > NOW())
+        AND p.resource = p_resource
+        AND p.action = p_action
+    );
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION get_user_permissions(
+    p_user_id UUID
+)
+RETURNS TABLE (
+    permission_name TEXT,
+    resource TEXT,
+    action TEXT,
+    description TEXT
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT 
+        p.name,
+        p.resource,
+        p.action,
+        p.description
+    FROM user_roles ur
+    JOIN role_permissions rp ON ur.role_name = rp.role_name
+    JOIN permissions p ON rp.permission_id = p.id
+    WHERE ur.user_id = p_user_id
+    AND ur.is_active = true
+    AND (ur.expires_at IS NULL OR ur.expires_at > NOW())
+    ORDER BY p.resource, p.action;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE OR REPLACE FUNCTION get_user_roles(
+    p_user_id UUID
+)
+RETURNS TABLE (
+    role_name TEXT,
+    assigned_at TIMESTAMPTZ,
+    expires_at TIMESTAMPTZ,
+    is_active BOOLEAN
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT 
+        ur.role_name,
+        ur.assigned_at,
+        ur.expires_at,
+        ur.is_active
+    FROM user_roles ur
+    WHERE ur.user_id = p_user_id
+    ORDER BY ur.assigned_at DESC;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Views for common RBAC queries
+CREATE OR REPLACE VIEW active_users_with_roles AS
+SELECT 
+    u.id as user_id,
+    u.email,
+    u.raw_user_meta_data->>'name' as user_name,
+    ur.role_name,
+    ur.assigned_at,
+    ur.expires_at
+FROM auth.users u
+JOIN user_roles ur ON u.id = ur.user_id
+WHERE ur.is_active = true
+AND (ur.expires_at IS NULL OR ur.expires_at > NOW());
+
+CREATE OR REPLACE VIEW role_permissions_summary AS
+SELECT 
+    rp.role_name,
+    COUNT(*) as permission_count,
+    STRING_AGG(p.name, ', ') as permissions
+FROM role_permissions rp
+JOIN permissions p ON rp.permission_id = p.id
+GROUP BY rp.role_name
+ORDER BY rp.role_name;
+
+-- Grant permissions on views
+GRANT SELECT ON active_users_with_roles TO authenticated;
+GRANT SELECT ON role_permissions_summary TO authenticated;
+
+-- Update triggers for user_roles
+CREATE OR REPLACE FUNCTION update_user_roles_timestamp()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS user_roles_updated_at ON user_roles;
+CREATE TRIGGER user_roles_updated_at
+    BEFORE UPDATE ON user_roles
+    FOR EACH ROW EXECUTE FUNCTION update_user_roles_timestamp();
+
+-- Verification queries
+SELECT column_name, data_type, is_nullable 
+FROM information_schema.columns 
+WHERE table_name = 'user_roles' 
+ORDER BY ordinal_position;
+
+SELECT 'RBAC schema created successfully!' as result;

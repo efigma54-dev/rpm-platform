@@ -1,0 +1,194 @@
+-- ================================================
+-- RPM Platform - Supabase Database Schema
+-- Complete schema with RLS, indexes, and sample data
+-- ================================================
+
+-- Enable UUID extension
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- ================================================
+-- Core Tables
+-- ================================================
+
+-- Patients table
+CREATE TABLE IF NOT EXISTS patients (
+    id               UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    full_name        TEXT NOT NULL,
+    date_of_birth    DATE NOT NULL,
+    gender           TEXT CHECK (gender IN ('male', 'female', 'other')) NOT NULL,
+    blood_type       TEXT,
+    status           TEXT CHECK (status IN ('stable', 'warning', 'critical', 'inactive')) DEFAULT 'stable',
+    doctor_id        UUID REFERENCES auth.users(id),
+    room_number      TEXT,
+    diagnosis        TEXT,
+    admission_date   DATE DEFAULT CURRENT_DATE,
+    avatar_url       TEXT,
+    contact_phone    TEXT,
+    emergency_contact TEXT,
+    created_at       TIMESTAMPTZ DEFAULT NOW(),
+    updated_at       TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Doctors table
+CREATE TABLE IF NOT EXISTS doctors (
+    id                  UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id             UUID REFERENCES auth.users(id) ON DELETE CASCADE UNIQUE,
+    full_name           TEXT NOT NULL,
+    email               TEXT NOT NULL UNIQUE,
+    phone               TEXT,
+    specialization      TEXT,
+    license_number      TEXT UNIQUE,
+    status              TEXT CHECK (status IN ('active', 'inactive', 'on_leave')) DEFAULT 'active',
+    department          TEXT,
+    years_of_experience INTEGER,
+    created_at          TIMESTAMPTZ DEFAULT NOW(),
+    updated_at          TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Appointments table
+CREATE TABLE IF NOT EXISTS appointments (
+    id                UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    patient_id         UUID REFERENCES patients(id) ON DELETE CASCADE NOT NULL,
+    doctor_id          UUID REFERENCES doctors(id) ON DELETE SET NULL,
+    appointment_date   DATE NOT NULL,
+    appointment_time   TIME,
+    status             TEXT CHECK (status IN ('pending', 'confirmed', 'completed', 'cancelled')) DEFAULT 'pending',
+    notes              TEXT,
+    duration_minutes    INTEGER DEFAULT 30,
+    created_at         TIMESTAMPTZ DEFAULT NOW(),
+    updated_at         TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Vitals table
+CREATE TABLE IF NOT EXISTS vitals (
+    id                UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    patient_id        UUID REFERENCES patients(id) ON DELETE CASCADE NOT NULL,
+    timestamp         TIMESTAMPTZ DEFAULT NOW(),
+    heart_rate        NUMERIC(5,1) NOT NULL,
+    spo2              NUMERIC(5,1) NOT NULL,
+    systolic_bp       NUMERIC(5,1) NOT NULL,
+    diastolic_bp      NUMERIC(5,1) NOT NULL,
+    temperature       NUMERIC(4,1) NOT NULL,
+    respiratory_rate  NUMERIC(4,1) NOT NULL,
+    created_at        TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Alerts table
+CREATE TABLE IF NOT EXISTS alerts (
+    id                  UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    patient_id          UUID REFERENCES patients(id) ON DELETE CASCADE NOT NULL,
+    severity            TEXT CHECK (severity IN ('critical', 'warning', 'info')) NOT NULL,
+    status              TEXT CHECK (status IN ('active', 'acknowledged', 'resolved')) DEFAULT 'active',
+    title               TEXT NOT NULL,
+    message             TEXT NOT NULL,
+    vital_type          TEXT,
+    vital_value         NUMERIC,
+    threshold_breached  NUMERIC,
+    acknowledged_by     UUID REFERENCES auth.users(id),
+    acknowledged_at     TIMESTAMPTZ,
+    resolved_at         TIMESTAMPTZ,
+    created_at          TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ================================================
+-- Performance Indexes
+-- ================================================
+
+-- Patients indexes
+CREATE INDEX IF NOT EXISTS idx_patients_status ON patients(status);
+CREATE INDEX IF NOT EXISTS idx_patients_doctor ON patients(doctor_id);
+CREATE INDEX IF NOT EXISTS idx_patients_admission ON patients(admission_date DESC);
+CREATE INDEX IF NOT EXISTS idx_patients_name ON patients(full_name);
+
+-- Appointments indexes
+CREATE INDEX IF NOT EXISTS idx_appointments_date ON appointments(appointment_date);
+CREATE INDEX IF NOT EXISTS idx_appointments_patient ON appointments(patient_id);
+CREATE INDEX IF NOT EXISTS idx_appointments_doctor ON appointments(doctor_id);
+CREATE INDEX IF NOT EXISTS idx_appointments_status ON appointments(status);
+
+-- Vitals indexes
+CREATE INDEX IF NOT EXISTS idx_vitals_patient_timestamp ON vitals(patient_id, timestamp DESC);
+CREATE INDEX IF NOT EXISTS idx_vitals_timestamp ON vitals(timestamp DESC);
+
+-- Alerts indexes
+CREATE INDEX IF NOT EXISTS idx_alerts_status ON alerts(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_alerts_patient ON alerts(patient_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_alerts_severity ON alerts(severity, created_at DESC);
+
+-- ================================================
+-- Row Level Security (RLS)
+-- ================================================
+
+-- Enable RLS on all tables
+ALTER TABLE patients ENABLE ROW LEVEL SECURITY;
+ALTER TABLE doctors ENABLE ROW LEVEL SECURITY;
+ALTER TABLE appointments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE vitals ENABLE ROW LEVEL SECURITY;
+ALTER TABLE alerts ENABLE ROW LEVEL SECURITY;
+
+-- Basic RLS policies for authenticated users
+CREATE POLICY "Users can view patients" ON patients FOR SELECT USING (auth.role() = 'authenticated');
+CREATE POLICY "Users can insert patients" ON patients FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY "Users can update patients" ON patients FOR UPDATE USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Users can view doctors" ON doctors FOR SELECT USING (auth.role() = 'authenticated');
+CREATE POLICY "Users can insert doctors" ON doctors FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY "Users can update doctors" ON doctors FOR UPDATE USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Users can view appointments" ON appointments FOR SELECT USING (auth.role() = 'authenticated');
+CREATE POLICY "Users can insert appointments" ON appointments FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY "Users can update appointments" ON appointments FOR UPDATE USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Users can view vitals" ON vitals FOR SELECT USING (auth.role() = 'authenticated');
+CREATE POLICY "Users can insert vitals" ON vitals FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY "Users can update vitals" ON vitals FOR UPDATE USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Users can view alerts" ON alerts FOR SELECT USING (auth.role() = 'authenticated');
+CREATE POLICY "Users can insert alerts" ON alerts FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY "Users can update alerts" ON alerts FOR UPDATE USING (auth.role() = 'authenticated');
+
+-- ================================================
+-- Real-time Subscriptions
+-- ================================================
+
+-- Enable realtime for live updates
+ALTER PUBLICATION supabase_realtime ADD TABLE vitals;
+ALTER PUBLICATION supabase_realtime ADD TABLE alerts;
+ALTER PUBLICATION supabase_realtime ADD TABLE appointments;
+
+-- ================================================
+-- Sample Data
+-- ================================================
+
+-- Insert sample patients
+INSERT INTO patients (full_name, date_of_birth, gender, blood_type, status, room_number, diagnosis, admission_date, contact_phone, emergency_contact) 
+VALUES 
+('Raj Patel', '1958-04-12', 'male', 'A+', 'stable', 'ICU-101', 'Hypertension, T2DM', '2024-12-01', '+1234567890', '+0987654321'),
+('Priya Sharma', '1945-11-08', 'female', 'B+', 'warning', 'ICU-102', 'COPD, Heart Failure', '2024-12-10', '+1234567891', '+0987654322'),
+('Arun Kumar', '1970-06-23', 'male', 'O-', 'critical', 'ICU-103', 'Acute MI post-intervention', '2024-12-15', '+1234567892', '+0987654323'),
+('Sunita Desai', '1965-03-17', 'female', 'AB+', 'stable', 'Ward-204', 'Post-surgery recovery', '2025-01-02', '+1234567893', '+0987654324'),
+('Mohammed Khan', '1952-09-30', 'male', 'O+', 'stable', 'Ward-205', 'Chronic Kidney Disease', '2025-01-05', '+1234567894', '+0987654325');
+
+-- Insert sample vitals for first patient
+INSERT INTO vitals (patient_id, heart_rate, spo2, systolic_bp, diastolic_bp, temperature, respiratory_rate)
+VALUES 
+((SELECT id FROM patients WHERE full_name = 'Raj Patel' LIMIT 1), 72, 98, 120, 80, 36.6, 16),
+((SELECT id FROM patients WHERE full_name = 'Raj Patel' LIMIT 1), 75, 97, 125, 82, 36.8, 18),
+((SELECT id FROM patients WHERE full_name = 'Priya Sharma' LIMIT 1), 88, 92, 145, 95, 37.2, 24),
+((SELECT id FROM patients WHERE full_name = 'Arun Kumar' LIMIT 1), 92, 85, 160, 100, 37.5, 28);
+
+-- Insert sample alerts
+INSERT INTO alerts (patient_id, severity, title, message, vital_type, vital_value, threshold_breached)
+VALUES 
+((SELECT id FROM patients WHERE full_name = 'Priya Sharma' LIMIT 1), 'warning', 'Low Oxygen Saturation', 'Patient oxygen saturation is below normal range', 'spo2', 92, 95),
+((SELECT id FROM patients WHERE full_name = 'Arun Kumar' LIMIT 1), 'critical', 'High Heart Rate', 'Patient heart rate is critically elevated', 'heart_rate', 92, 90),
+((SELECT id FROM patients WHERE full_name = 'Raj Patel' LIMIT 1), 'info', 'Blood Pressure Elevated', 'Patient blood pressure is slightly above normal', 'systolic_bp', 125, 120);
+
+-- Insert sample appointments
+INSERT INTO appointments (patient_id, appointment_date, appointment_time, status, notes)
+VALUES 
+((SELECT id FROM patients WHERE full_name = 'Raj Patel' LIMIT 1), CURRENT_DATE + INTERVAL '1 day', '10:00:00', 'confirmed', 'Routine checkup'),
+((SELECT id FROM patients WHERE full_name = 'Priya Sharma' LIMIT 1), CURRENT_DATE + INTERVAL '2 days', '14:30:00', 'pending', 'Cardiology consultation'),
+((SELECT id FROM patients WHERE full_name = 'Arun Kumar' LIMIT 1), CURRENT_DATE + INTERVAL '1 day', '09:00:00', 'confirmed', 'Post-op follow-up');
+
+SELECT 'Supabase database setup completed successfully!' as result;

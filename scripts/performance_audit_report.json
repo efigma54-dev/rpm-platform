@@ -1,0 +1,21 @@
+{
+  "timestamp": 1778277089.6215117,
+  "performance_score": 28.0,
+  "bundle_analysis": {},
+  "optimization_recommendations": [
+    "\u26a1 Implement React.lazy() for route-based code splitting",
+    "\u26a1 Add React.Suspense boundaries for better UX",
+    "\ud83c\udf10 Implement response caching for API endpoints",
+    "\ud83c\udf10 Use Redis for session and data caching",
+    "\ud83c\udf10 Optimize database queries with proper indexing",
+    "\ud83d\uddbc\ufe0f Use WebP format for better compression",
+    "\ud83d\uddbc\ufe0f Implement lazy loading for images",
+    "\ud83d\uddbc\ufe0f Optimize image sizes and compression",
+    "\ud83d\ude80 Enable gzip compression on server",
+    "\ud83d\ude80 Implement service worker for caching",
+    "\ud83d\ude80 Use CDN for static assets",
+    "\ud83d\ude80 Monitor performance with Web Vitals"
+  ],
+  "tests_passed": 1,
+  "tests_failed": 4
+}

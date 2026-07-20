@@ -1,0 +1,111 @@
+{
+  "international_support": {
+    "enabled": true,
+    "supported_countries": 64,
+    "default_regions": [
+      "US",
+      "CA",
+      "GB",
+      "AU",
+      "IN"
+    ],
+    "sms_providers": {
+      "twilio": {
+        "enabled": true,
+        "regions": [
+          "US",
+          "CA",
+          "GB",
+          "AU",
+          "IN",
+          "DE",
+          "FR",
+          "IT",
+          "ES",
+          "NL"
+        ],
+        "webhook_url": ""
+      },
+      "messagebird": {
+        "enabled": true,
+        "regions": [
+          "NL",
+          "BE",
+          "DE",
+          "FR",
+          "IT",
+          "ES",
+          "CH",
+          "AT"
+        ],
+        "api_key": ""
+      },
+      "sinch": {
+        "enabled": true,
+        "regions": [
+          "SE",
+          "NO",
+          "DK",
+          "FI",
+          "PL",
+          "CZ",
+          "HU"
+        ],
+        "api_key": ""
+      }
+    },
+    "rate_limiting": {
+      "per_country": {
+        "enabled": true,
+        "requests_per_minute": 5,
+        "requests_per_hour": 50
+      },
+      "global": {
+        "requests_per_minute": 100,
+        "requests_per_hour": 1000
+      }
+    },
+    "localization": {
+      "supported_languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "pt",
+        "nl",
+        "sv",
+        "da",
+        "fi",
+        "pl",
+        "cs",
+        "hu",
+        "el",
+        "ja",
+        "ko",
+        "zh",
+        "ar",
+        "hi"
+      ],
+      "default_language": "en",
+      "auto_detect": true
+    }
+  },
+  "monitoring": {
+    "track_by_country": true,
+    "track_by_region": true,
+    "track_success_rates": true,
+    "track_delivery_times": true
+  },
+  "compliance": {
+    "gdpr_compliant": true,
+    "data_residency": {
+      "eu_data_in_eu": true,
+      "us_data_in_us": true
+    },
+    "consent_management": {
+      "explicit_consent_required": true,
+      "consent_retention_days": 365
+    }
+  }
+}

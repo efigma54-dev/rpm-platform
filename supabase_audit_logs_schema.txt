@@ -1,0 +1,248 @@
+-- ================================================
+-- Supabase Audit Logs Schema for Healthcare Compliance
+-- Execute this in Supabase SQL Editor after main schema
+-- ================================================
+
+-- Create audit logs table
+CREATE TABLE IF NOT EXISTS audit_logs (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID REFERENCES auth.users(id),
+    action_type TEXT NOT NULL CHECK (action_type IN (
+        'login', 'logout', 'register', 'patient_create', 'patient_update', 'patient_delete',
+        'doctor_create', 'doctor_update', 'doctor_delete', 'appointment_create', 'appointment_update', 
+        'appointment_delete', 'vital_record', 'alert_create', 'alert_acknowledge', 'alert_resolve',
+        'system_config', 'role_change', 'permission_grant', 'permission_revoke'
+    )),
+    table_name TEXT,
+    record_id UUID,
+    old_values JSONB,
+    new_values JSONB,
+    ip_address INET,
+    user_agent TEXT,
+    timestamp TIMESTAMPTZ DEFAULT NOW(),
+    session_id TEXT,
+    success BOOLEAN DEFAULT true,
+    error_message TEXT,
+    metadata JSONB
+);
+
+-- Create indexes for audit logs
+CREATE INDEX IF NOT EXISTS idx_audit_logs_user_id ON audit_logs(user_id);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_action_type ON audit_logs(action_type);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_timestamp ON audit_logs(timestamp DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_table_record ON audit_logs(table_name, record_id);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_success ON audit_logs(success, timestamp DESC);
+
+-- Create RLS policies for audit logs
+ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
+
+-- Only system admin and auditors can view audit logs
+CREATE POLICY "Admins can view audit logs" ON audit_logs FOR SELECT 
+USING (
+    auth.role() = 'authenticated' AND (
+        EXISTS (
+            SELECT 1 FROM auth.users 
+            WHERE auth.users.id = auth.uid() 
+            AND raw_user_meta_data->>'role' IN ('admin', 'auditor')
+        )
+    )
+);
+
+-- System can insert audit logs (for triggers)
+CREATE POLICY "System can insert audit logs" ON audit_logs FOR INSERT 
+WITH CHECK (auth.role() = 'authenticated');
+
+-- No one can update or delete audit logs (immutable)
+CREATE POLICY "No updates to audit logs" ON audit_logs FOR UPDATE 
+USING (false);
+
+CREATE POLICY "No deletes to audit logs" ON audit_logs FOR DELETE 
+USING (false);
+
+-- Trigger functions for automatic audit logging
+CREATE OR REPLACE FUNCTION audit_trigger_function()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Log the action
+    INSERT INTO audit_logs (
+        user_id,
+        action_type,
+        table_name,
+        record_id,
+        old_values,
+        new_values,
+        ip_address,
+        user_agent,
+        success
+    ) VALUES (
+        auth.uid(),
+        CASE TG_OP
+            WHEN 'INSERT' THEN TG_TABLE_NAME || '_create'
+            WHEN 'UPDATE' THEN TG_TABLE_NAME || '_update'
+            WHEN 'DELETE' THEN TG_TABLE_NAME || '_delete'
+        END,
+        TG_TABLE_NAME,
+        COALESCE(NEW.id, OLD.id),
+        CASE TG_OP WHEN 'DELETE' THEN to_jsonb(OLD) ELSE NULL END,
+        CASE TG_OP WHEN 'INSERT' OR 'UPDATE' THEN to_jsonb(NEW) ELSE NULL END,
+        inet_client_addr(),
+        current_setting('request.headers')::json->>'user-agent',
+        true
+    );
+    
+    RETURN COALESCE(NEW, OLD);
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Create audit triggers for all important tables
+-- Patients table
+DROP TRIGGER IF EXISTS patients_audit_trigger ON patients;
+CREATE TRIGGER patients_audit_trigger
+    AFTER INSERT OR UPDATE OR DELETE ON patients
+    FOR EACH ROW EXECUTE FUNCTION audit_trigger_function();
+
+-- Doctors table
+DROP TRIGGER IF EXISTS doctors_audit_trigger ON doctors;
+CREATE TRIGGER doctors_audit_trigger
+    AFTER INSERT OR UPDATE OR DELETE ON doctors
+    FOR EACH ROW EXECUTE FUNCTION audit_trigger_function();
+
+-- Appointments table
+DROP TRIGGER IF EXISTS appointments_audit_trigger ON appointments;
+CREATE TRIGGER appointments_audit_trigger
+    AFTER INSERT OR UPDATE OR DELETE ON appointments
+    FOR EACH ROW EXECUTE FUNCTION audit_trigger_function();
+
+-- Alerts table
+DROP TRIGGER IF EXISTS alerts_audit_trigger ON alerts;
+CREATE TRIGGER alerts_audit_trigger
+    AFTER INSERT OR UPDATE ON DELETE ON alerts
+    FOR EACH ROW EXECUTE FUNCTION audit_trigger_function();
+
+-- Vitals table (only inserts, no updates/deletes for medical records)
+DROP TRIGGER IF EXISTS vitals_audit_trigger ON vitals;
+CREATE TRIGGER vitals_audit_trigger
+    AFTER INSERT ON vitals
+    FOR EACH ROW EXECUTE FUNCTION audit_trigger_function();
+
+-- Function to manually log authentication events
+CREATE OR REPLACE FUNCTION log_auth_event(
+    p_action_type TEXT,
+    p_success BOOLEAN DEFAULT true,
+    p_error_message TEXT DEFAULT NULL
+)
+RETURNS VOID AS $$
+BEGIN
+    INSERT INTO audit_logs (
+        user_id,
+        action_type,
+        ip_address,
+        user_agent,
+        success,
+        error_message
+    ) VALUES (
+        auth.uid(),
+        p_action_type,
+        inet_client_addr(),
+        current_setting('request.headers')::json->>'user-agent',
+        p_success,
+        p_error_message
+    );
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Function to get audit trail for a specific record
+CREATE OR REPLACE FUNCTION get_audit_trail(
+    p_table_name TEXT,
+    p_record_id UUID
+)
+RETURNS TABLE (
+    id UUID,
+    user_id UUID,
+    action_type TEXT,
+    timestamp TIMESTAMPTZ,
+    old_values JSONB,
+    new_values JSONB,
+    ip_address INET,
+    user_agent TEXT,
+    success BOOLEAN,
+    error_message TEXT
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT 
+        al.id,
+        al.user_id,
+        al.action_type,
+        al.timestamp,
+        al.old_values,
+        al.new_values,
+        al.ip_address,
+        al.user_agent,
+        al.success,
+        al.error_message
+    FROM audit_logs al
+    WHERE al.table_name = p_table_name 
+    AND al.record_id = p_record_id
+    ORDER BY al.timestamp DESC;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Function to get user activity summary
+CREATE OR REPLACE FUNCTION get_user_activity_summary(
+    p_user_id UUID,
+    p_start_date TIMESTAMPTZ DEFAULT NOW() - INTERVAL '30 days',
+    p_end_date TIMESTAMPTZ DEFAULT NOW()
+)
+RETURNS TABLE (
+    action_type TEXT,
+    action_count BIGINT,
+    last_action TIMESTAMPTZ
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT 
+        al.action_type,
+        COUNT(*) as action_count,
+        MAX(al.timestamp) as last_action
+    FROM audit_logs al
+    WHERE al.user_id = p_user_id
+    AND al.timestamp BETWEEN p_start_date AND p_end_date
+    GROUP BY al.action_type
+    ORDER BY action_count DESC;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Views for common audit queries
+CREATE OR REPLACE VIEW recent_patient_changes AS
+SELECT 
+    al.*,
+    u.email as user_email,
+    u.raw_user_meta_data->>'name' as user_name
+FROM audit_logs al
+LEFT JOIN auth.users u ON al.user_id = u.id
+WHERE al.table_name = 'patients'
+AND al.timestamp > NOW() - INTERVAL '7 days'
+ORDER BY al.timestamp DESC;
+
+CREATE OR REPLACE VIEW authentication_events AS
+SELECT 
+    al.*,
+    u.email as user_email,
+    u.raw_user_meta_data->>'name' as user_name
+FROM audit_logs al
+LEFT JOIN auth.users u ON al.user_id = u.id
+WHERE al.action_type IN ('login', 'logout', 'register')
+ORDER BY al.timestamp DESC;
+
+-- Grant permissions on views
+GRANT SELECT ON recent_patient_changes TO authenticated;
+GRANT SELECT ON authentication_events TO authenticated;
+
+-- Verification queries
+SELECT column_name, data_type, is_nullable 
+FROM information_schema.columns 
+WHERE table_name = 'audit_logs' 
+ORDER BY ordinal_position;
+
+SELECT 'Audit logs schema created successfully!' as result;

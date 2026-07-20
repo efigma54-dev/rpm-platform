@@ -1,0 +1,59 @@
+{
+  "total_verifications": 8,
+  "passed": 0,
+  "failed": 8,
+  "success_rate": 0.0,
+  "duration": 16.442966,
+  "start_time": "2026-05-12T18:34:55.601376",
+  "end_time": "2026-05-12T18:35:12.044342",
+  "results": [
+    {
+      "test": "Firebase Authentication",
+      "success": false,
+      "details": "Status: 404",
+      "timestamp": "2026-05-12T18:34:57.689633"
+    },
+    {
+      "test": "Supabase Database",
+      "success": false,
+      "details": "Status: 404",
+      "timestamp": "2026-05-12T18:34:59.743545"
+    },
+    {
+      "test": "Google OAuth",
+      "success": false,
+      "details": "Status: 404",
+      "timestamp": "2026-05-12T18:35:01.799240"
+    },
+    {
+      "test": "Phone Authentication",
+      "success": false,
+      "details": "Status: 404",
+      "timestamp": "2026-05-12T18:35:03.833862"
+    },
+    {
+      "test": "Token Verification",
+      "success": false,
+      "details": "Token verification endpoint: \u274c",
+      "timestamp": "2026-05-12T18:35:05.885613"
+    },
+    {
+      "test": "User Sync",
+      "success": false,
+      "details": "Status: 404",
+      "timestamp": "2026-05-12T18:35:07.949485"
+    },
+    {
+      "test": "Security Configuration",
+      "success": false,
+      "details": "Status: 404",
+      "timestamp": "2026-05-12T18:35:10.003024"
+    },
+    {
+      "test": "Environment Variables",
+      "success": false,
+      "details": "Status: 404",
+      "timestamp": "2026-05-12T18:35:12.043028"
+    }
+  ]
+}

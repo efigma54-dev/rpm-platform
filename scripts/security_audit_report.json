@@ -1,0 +1,34 @@
+{
+  "timestamp": 1778276941.8060691,
+  "vulnerabilities": [
+    {
+      "test": "Frontend Build Security",
+      "details": "Build error: [WinError 2] The system cannot find the file specified",
+      "severity": "medium"
+    },
+    {
+      "test": "Development Port Security",
+      "details": "Open development ports: [3000, 3001, 8000, 8080]",
+      "severity": "low"
+    },
+    {
+      "test": "Backend Dependency Security",
+      "details": "Dependency check failed: [WinError 267] The directory name is invalid",
+      "severity": "low"
+    }
+  ],
+  "security_score": 75.0,
+  "recommendations": [
+    "\ud83d\udfe1 MEDIUM: Frontend Build Security - Build error: [WinError 2] The system cannot find the file specified",
+    "\ud83d\udfe1 MEDIUM: Development Port Security - Open development ports: [3000, 3001, 8000, 8080]",
+    "\ud83d\udfe1 MEDIUM: Backend Dependency Security - Dependency check failed: [WinError 267] The directory name is invalid",
+    "\ud83d\udd12 Enable HTTPS in production",
+    "\ud83d\udd12 Implement Content Security Policy (CSP)",
+    "\ud83d\udd12 Set up security monitoring and alerting",
+    "\ud83d\udd12 Regular security audits and penetration testing",
+    "\ud83d\udd12 Keep dependencies updated",
+    "\ud83d\udd12 Implement proper logging and monitoring"
+  ],
+  "tests_passed": 9,
+  "tests_failed": 3
+}

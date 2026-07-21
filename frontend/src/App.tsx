@@ -27,7 +27,10 @@ const PatientNotificationsPage = lazy(() => import('./pages/PatientNotifications
 const PatientProfilePage = lazy(() => import('./pages/PatientProfilePage'))
 const PatientSettingsPage = lazy(() => import('./pages/PatientSettingsPage'))
 const PortfolioPage     = lazy(() => import('./pages/PortfolioPage'))
-
+const PatientsPage      = lazy(() => import('./pages/PatientsPage'))
+const PatientDetailPage = lazy(() => import('./pages/PatientDetailPage'))
+const ReportsPage       = lazy(() => import('./pages/ReportsPage'))
+const SettingsPage      = lazy(() => import('./pages/SettingsPage'))
 // Phase 2: Medical AI Interpreter Routes
 const PatientReportInterpreterPage = lazy(() => import('./pages/PatientReportInterpreterPage'))
 const PatientReportHistoryPage = lazy(() => import('./pages/PatientReportHistoryPage'))
@@ -58,7 +61,8 @@ function BlankLoader() {
 
 // ── Auth guard ────────────────────────────────────────────────────
 function AuthGuard({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, isLoading } = useAuthStore()
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
+  const isLoading = useAuthStore((s) => s.isLoading)
 
   if (isLoading) {
     return (
@@ -147,13 +151,13 @@ export default function App() {
 
         <Route path="/patients" element={
           <Gated allow={['doctor', 'nurse', 'admin']}>
-            <Stub name="Patients" />
+            <PatientsPage />
           </Gated>
         } />
 
         <Route path="/patients/:id" element={
           <Gated allow={['doctor', 'nurse', 'admin']}>
-            <Stub name="Patient Detail" />
+            <PatientDetailPage />
           </Gated>
         } />
 
@@ -165,13 +169,13 @@ export default function App() {
 
         <Route path="/reports" element={
           <Gated allow={['doctor', 'admin']}>
-            <Stub name="Reports" />
+            <ReportsPage />
           </Gated>
         } />
 
         <Route path="/settings" element={
           <Gated allow={['admin']}>
-            <Stub name="Settings" />
+            <SettingsPage />
           </Gated>
         } />
 

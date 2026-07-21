@@ -39,8 +39,11 @@ const ALL_NAV: NavItem[] = [
 ]
 
 export function Sidebar() {
-  const { sidebarOpen, toggleSidebar, activeAlerts } = useUIStore()
-  const { user, signOut } = useAuthStore()
+  const sidebarOpen = useUIStore((s) => s.sidebarOpen)
+  const toggleSidebar = useUIStore((s) => s.toggleSidebar)
+  const activeAlerts = useUIStore((s) => s.activeAlerts)
+  const user = useAuthStore((s) => s.user)
+  const signOut = useAuthStore((s) => s.signOut)
   const { pathname } = useLocation()
 
   const navItems = ALL_NAV.filter(n => !n.roles || (user?.role && n.roles.includes(user.role)))

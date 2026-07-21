@@ -3,6 +3,7 @@
  * Features: search, filters, grid/table views, pagination, add patient modal
  */
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Search, LayoutGrid, List, Plus, X, Users, ChevronLeft, ChevronRight, Eye, MoreHorizontal } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useMockDashboard } from '@/hooks/useMockData'
@@ -14,6 +15,7 @@ import type { Patient, VitalReading } from '@/types'
 const ITEMS_PER_PAGE = 10
 
 export default function PatientsPage() {
+  const navigate = useNavigate()
   const { patients, vitals } = useMockDashboard()
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | 'stable' | 'warning' | 'critical' | 'inactive'>('all')
@@ -221,7 +223,7 @@ export default function PatientsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <button
-                      onClick={() => window.location.href = `/patients/${patient.id}`}
+                      onClick={() => navigate(`/patients/${patient.id}`)}
                       className="text-text-muted hover:text-text-primary transition-colors"
                     >
                       <Eye size={14} />

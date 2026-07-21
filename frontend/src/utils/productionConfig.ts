@@ -690,7 +690,7 @@ TARGET_MEMORY=${env.scaling.targetMemory}`;
     }
 
     const checks: Array<{ name: string; status: 'pass' | 'fail' | 'unknown'; message: string }> = [];
-    let overallStatus: 'healthy' | 'unhealthy' | 'unknown' = 'healthy';
+    const overallStatus: 'healthy' | 'unhealthy' | 'unknown' = 'healthy';
 
     // Check database connectivity
     checks.push({

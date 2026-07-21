@@ -394,7 +394,7 @@ export function useSupabaseData() {
 
   // Real-time subscriptions
   const subscribeToVitals = useCallback((callback: (vital: VitalReading) => void, patientId?: string) => {
-    let channel = supabase
+    const channel = supabase
       .channel('vitals_changes')
       .on(
         'postgres_changes',

@@ -937,31 +937,31 @@ export class MonitoringSystem {
   }
 
   // Send email alert (placeholder)
-  private async sendEmailAlert(alert: MonitoringAlert, config: any): Promise<void> {
+  private async sendEmailAlert(alert: MonitoringAlert, _config: any): Promise<void> {
     console.log(`📧 Email alert: ${alert.message}`);
     // Would implement actual email sending
   }
 
   // Send Slack alert (placeholder)
-  private async sendSlackAlert(alert: MonitoringAlert, config: any): Promise<void> {
+  private async sendSlackAlert(alert: MonitoringAlert, _config: any): Promise<void> {
     console.log(`💬 Slack alert: ${alert.message}`);
     // Would implement actual Slack integration
   }
 
   // Send webhook alert (placeholder)
-  private async sendWebhookAlert(alert: MonitoringAlert, config: any): Promise<void> {
+  private async sendWebhookAlert(alert: MonitoringAlert, _config: any): Promise<void> {
     console.log(`🔗 Webhook alert: ${alert.message}`);
     // Would implement actual webhook call
   }
 
   // Send SMS alert (placeholder)
-  private async sendSMSAlert(alert: MonitoringAlert, config: any): Promise<void> {
+  private async sendSMSAlert(alert: MonitoringAlert, _config: any): Promise<void> {
     console.log(`📱 SMS alert: ${alert.message}`);
     // Would implement actual SMS sending
   }
 
   // Send PagerDuty alert (placeholder)
-  private async sendPagerDutyAlert(alert: MonitoringAlert, config: any): Promise<void> {
+  private async sendPagerDutyAlert(alert: MonitoringAlert, _config: any): Promise<void> {
     console.log(`📟 PagerDuty alert: ${alert.message}`);
     // Would implement actual PagerDuty integration
   }

@@ -32,7 +32,7 @@ export default function PatientMedicalRecordsPage() {
               className="h-10 pl-9 pr-3 rounded-lg bg-bg-secondary border border-bg-border text-sm text-text-primary focus:outline-none focus:border-brand w-48 sm:w-64"
             />
           </div>
-          <button className="h-10 w-10 flex items-center justify-center rounded-lg bg-bg-secondary border border-bg-border text-text-muted hover:text-text-primary">
+          <button aria-label="Filter records" className="h-10 w-10 flex items-center justify-center rounded-lg bg-bg-secondary border border-bg-border text-text-muted hover:text-text-primary">
             <Filter size={16} />
           </button>
         </div>

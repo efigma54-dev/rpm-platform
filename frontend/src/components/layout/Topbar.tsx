@@ -63,7 +63,7 @@ export function Topbar() {
         </div>
 
         {/* alerts */}
-        <button className="relative w-8 h-8 rounded-lg hover:bg-bg-elevated text-text-muted hover:text-text-primary transition-all">
+        <button aria-label="View alerts" className="relative w-8 h-8 rounded-lg hover:bg-bg-elevated text-text-muted hover:text-text-primary transition-all">
           <Bell size={15} className="mx-auto" />
           {activeAlerts > 0 && (
             <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-danger" />

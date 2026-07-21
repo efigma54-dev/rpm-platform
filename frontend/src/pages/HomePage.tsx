@@ -555,7 +555,7 @@ function Navbar() {
       </div>
 
       {/* Main navbar */}
-      <nav style={{
+      <nav role="navigation" style={{
         position: 'fixed', top: 32, left: 0, right: 0, zIndex: 50,
         height: 58, display: 'flex', alignItems: 'center',
         justifyContent: 'space-between', padding: '0 32px',

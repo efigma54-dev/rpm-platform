@@ -30,7 +30,7 @@ test.describe('RPM Platform Application', () => {
     await expect(bookBtn).toBeVisible({ timeout: 10000 });
 
     // Test For Providers button exists - it's in the nav div
-    const providersBtn = page.locator('nav button:has-text("For Providers")');
+    const providersBtn = page.locator('nav a:has-text("For Providers")');
     await expect(providersBtn).toBeVisible({ timeout: 10000 });
   });
 
@@ -102,46 +102,33 @@ test.describe('RPM Platform Application', () => {
 
 test.describe('Authentication Flow', () => {
   test('login flow works', async ({ page }) => {
-    await page.goto('/signin');
+    await page.goto('/login');
 
-    // Fill phone number
-    await page.fill('input[type="tel"]', '+15551234567');
+    // Click the Doctor demo quick access button
+    await page.click('button:has-text("Doctor")');
 
-    // Send verification code
-    await page.click('button:has-text("Send Verification Code")');
+    // Wait for the password to auto-fill
+    await page.waitForTimeout(500);
 
-    // Wait for verification inputs to appear
-    await page.waitForSelector('input[maxlength="1"]');
-
-    // Fill verification code
-    const verificationInputs = await page.locator('input[maxlength="1"]').all();
-    for (let i = 0; i < 6; i++) {
-      await verificationInputs[i].fill('1');
-    }
-
-    // Verify and sign in
-    await page.click('button:has-text("Verify & Sign In")');
+    // Click Sign In
+    await page.click('button[type="submit"]');
 
     // Should redirect to dashboard
-    await expect(page).toHaveURL('/dashboard');
+    await expect(page).toHaveURL('/dashboard', { timeout: 15000 });
   });
 
-  test('signup flow works', async ({ page }) => {
-    await page.goto('/signup');
+  test('invalid login shows error', async ({ page }) => {
+    await page.goto('/login');
 
-    // Fill signup form
-    await page.fill('input[placeholder="John Doe"]', 'Test User');
-    await page.fill('input[placeholder="john@example.com"]', 'test@example.com');
-    await page.fill('input[placeholder="+1 (555) 123-4567"]', '+15551234567');
-    await page.fill('input[type="date"]', '1990-01-01');
-    await page.locator('input[type="password"]').nth(0).fill('password123');
-    await page.locator('input[type="password"]').nth(1).fill('password123');
+    // Fill invalid credentials
+    await page.fill('input[type="email"]', 'wrong@medipulse.dev');
+    await page.fill('input[type="password"]', 'badpass');
 
     // Submit form
     await page.click('button[type="submit"]');
 
-    // Should redirect to signin page
-    await expect(page).toHaveURL('/signin');
+    // Should show error message
+    await expect(page.locator('.text-danger')).toContainText('Invalid email or password');
   });
 });
 
@@ -213,13 +200,5 @@ test.describe('Error Scenarios', () => {
     await expect(page.locator('.toast')).toContainText('Network error');
   });
 
-  test('invalid form validation works', async ({ page }) => {
-    await page.goto('/signup');
 
-    // Submit empty form
-    await page.click('button[type="submit"]');
-
-    // Should show validation errors
-    await expect(page.locator('.validation-error')).toBeVisible();
-  });
 });

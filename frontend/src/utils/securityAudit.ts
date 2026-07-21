@@ -181,7 +181,7 @@ export class SecurityAuditor {
             });
           }
         }
-      } catch (error) {
+      } catch (_error) {
         // Silently fail
       }
     }
@@ -376,7 +376,7 @@ export class SecurityAuditor {
   }
 
   private checkHIPAACompliance(): void {
-    let compliant = true;
+    const compliant = true;
 
     // Check for HIPAA requirements
     const hipaaChecks = [
@@ -395,7 +395,7 @@ export class SecurityAuditor {
   }
 
   private checkGDPRCompliance(): void {
-    let compliant = true;
+    const compliant = true;
 
     // Check for GDPR requirements
     const gdprChecks = [
@@ -414,7 +414,7 @@ export class SecurityAuditor {
   }
 
   private checkSOXCompliance(): void {
-    let compliant = true;
+    const compliant = true;
 
     // Check for SOX requirements
     const soxChecks = [
@@ -433,7 +433,7 @@ export class SecurityAuditor {
   }
 
   private checkPCICompliance(): void {
-    let compliant = true;
+    const compliant = true;
 
     // Check for PCI requirements
     const pciChecks = [

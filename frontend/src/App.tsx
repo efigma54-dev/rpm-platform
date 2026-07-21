@@ -1,6 +1,7 @@
 import { useEffect, lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
+import { useUIStore } from '@/store/uiStore'
 import { AppLayout }   from '@/components/layout/AppLayout'
 import { RoleGate }    from '@/components/auth/RoleGate'
 import { Skeleton }    from '@/components/ui/Skeleton'
@@ -99,10 +100,13 @@ function Stub({ name }: { name: string }) {
 // ── Root App ──────────────────────────────────────────────────────
 export default function App() {
   const initialize = useAuthStore((s) => s.initialize)
+  const isLoading = useUIStore((s) => s.isLoading)
+  
   useEffect(() => { initialize() }, [initialize])
 
   return (
     <ErrorBoundary>
+      {isLoading && <GlobalLoading />}
       <OfflineBanner />
       <Routes>
 

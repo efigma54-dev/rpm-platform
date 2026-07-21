@@ -7,7 +7,7 @@
 # Test info
 
 - Name: app.spec.ts >> Dashboard Functionality >> dashboard loads patient data
-- Location: tests\e2e\app.spec.ts:172:3
+- Location: tests\e2e\app.spec.ts:159:3
 
 # Error details
 
@@ -66,7 +66,7 @@ Call log:
           - generic [ref=e62]: Search…
           - generic [ref=e63]: ⌘K
         - generic [ref=e68]: Live
-        - button [ref=e69] [cursor=pointer]:
+        - button "View alerts" [ref=e69] [cursor=pointer]:
           - img [ref=e70]
     - main [ref=e73]:
       - generic [ref=e74]:
@@ -75,7 +75,7 @@ Call log:
           - generic [ref=e79]:
             - heading "Good morning, Dr. 👋" [level=1] [ref=e80]
             - paragraph [ref=e81]:
-              - text: Friday, 26 June ·
+              - text: Tuesday, 21 July ·
               - generic [ref=e82]: 0 patients active
           - generic [ref=e83]:
             - generic [ref=e88]: All systems live
@@ -120,7 +120,7 @@ Call log:
               - generic [ref=e148]:
                 - paragraph [ref=e149]: Patients
                 - generic [ref=e150]: "0"
-              - button [ref=e151] [cursor=pointer]:
+              - button "More options" [ref=e151] [cursor=pointer]:
                 - img [ref=e152]
             - generic [ref=e161]:
               - generic [ref=e162]:
@@ -139,7 +139,7 @@ Call log:
             - generic [ref=e176]:
               - generic [ref=e177]:
                 - paragraph [ref=e179]: Active Alerts
-                - button [ref=e180] [cursor=pointer]:
+                - button "More options" [ref=e180] [cursor=pointer]:
                   - img [ref=e181]
               - generic [ref=e186]:
                 - img [ref=e188]
@@ -164,6 +164,19 @@ Call log:
 # Test source
 
 ```ts
+  60  | 
+  61  |     // Test ARIA labels
+  62  |     const navigation = page.locator('nav');
+  63  |     await expect(navigation).toHaveAttribute('role', 'navigation');
+  64  | 
+  65  |     // Test skip links
+  66  |     await page.keyboard.press('Tab');
+  67  |     const skipLink = page.locator('[href="#main"]');
+  68  |     if (await skipLink.isVisible()) {
+  69  |       await expect(skipLink).toHaveAttribute('aria-label', /Skip to main content/);
+  70  |     }
+  71  |   });
+  72  | 
   73  |   test('error handling works', async ({ page }) => {
   74  |     // Navigate to non-existent route
   75  |     await page.goto('/non-existent-page');
@@ -196,127 +209,106 @@ Call log:
   102 | 
   103 | test.describe('Authentication Flow', () => {
   104 |   test('login flow works', async ({ page }) => {
-  105 |     await page.goto('/signin');
+  105 |     await page.goto('/login');
   106 | 
-  107 |     // Fill phone number
-  108 |     await page.fill('input[type="tel"]', '+15551234567');
+  107 |     // Click the Doctor demo quick access button
+  108 |     await page.click('button:has-text("Doctor")');
   109 | 
-  110 |     // Send verification code
-  111 |     await page.click('button:has-text("Send Verification Code")');
+  110 |     // Wait for the password to auto-fill
+  111 |     await page.waitForTimeout(500);
   112 | 
-  113 |     // Wait for verification inputs to appear
-  114 |     await page.waitForSelector('input[maxlength="1"]');
+  113 |     // Click Sign In
+  114 |     await page.click('button[type="submit"]');
   115 | 
-  116 |     // Fill verification code
-  117 |     const verificationInputs = await page.locator('input[maxlength="1"]').all();
-  118 |     for (let i = 0; i < 6; i++) {
-  119 |       await verificationInputs[i].fill('1');
-  120 |     }
-  121 | 
-  122 |     // Verify and sign in
-  123 |     await page.click('button:has-text("Verify & Sign In")');
-  124 | 
-  125 |     // Should redirect to dashboard
-  126 |     await expect(page).toHaveURL('/dashboard');
-  127 |   });
-  128 | 
-  129 |   test('signup flow works', async ({ page }) => {
-  130 |     await page.goto('/signup');
-  131 | 
-  132 |     // Fill signup form
-  133 |     await page.fill('input[placeholder="John Doe"]', 'Test User');
-  134 |     await page.fill('input[placeholder="john@example.com"]', 'test@example.com');
-  135 |     await page.fill('input[placeholder="+1 (555) 123-4567"]', '+15551234567');
-  136 |     await page.fill('input[type="date"]', '1990-01-01');
-  137 |     await page.fill('input[type="password"] >> n=0', 'password123');
-  138 |     await page.fill('input[type="password"] >> n=1', 'password123');
-  139 | 
-  140 |     // Submit form
-  141 |     await page.click('button[type="submit"]');
-  142 | 
-  143 |     // Should redirect to signin page
-  144 |     await expect(page).toHaveURL('/signin');
-  145 |   });
-  146 | });
-  147 | 
-  148 | test.describe('Dashboard Functionality', () => {
-  149 |   test.beforeEach(async ({ page }) => {
-  150 |     // Mock authentication by setting the Zustand store state in localStorage
-  151 |     await page.goto('/');
-  152 |     await page.evaluate(() => {
-  153 |       const authState = {
-  154 |         state: {
-  155 |           user: {
-  156 |             id: 'demo-doctor-1',
-  157 |             user_id: 'demo-doctor-1',
-  158 |             email: 'doctor@medipulse.dev',
-  159 |             full_name: 'Dr. Aisha Mehta',
-  160 |             display_name: 'Dr. Aisha Mehta',
-  161 |             role: 'doctor',
-  162 |           },
-  163 |           isAuthenticated: true,
-  164 |         },
-  165 |         version: 0,
-  166 |       };
-  167 |       localStorage.setItem('rpm-auth-v2', JSON.stringify(authState));
-  168 |     });
-  169 |     await page.goto('/dashboard');
-  170 |   });
-  171 | 
-  172 |   test('dashboard loads patient data', async ({ page }) => {
-> 173 |     await page.waitForSelector('.patient-card', { timeout: 15000 });
+  116 |     // Should redirect to dashboard
+  117 |     await expect(page).toHaveURL('/dashboard', { timeout: 15000 });
+  118 |   });
+  119 | 
+  120 |   test('invalid login shows error', async ({ page }) => {
+  121 |     await page.goto('/login');
+  122 | 
+  123 |     // Fill invalid credentials
+  124 |     await page.fill('input[type="email"]', 'wrong@medipulse.dev');
+  125 |     await page.fill('input[type="password"]', 'badpass');
+  126 | 
+  127 |     // Submit form
+  128 |     await page.click('button[type="submit"]');
+  129 | 
+  130 |     // Should show error message
+  131 |     await expect(page.locator('.text-danger')).toContainText('Invalid email or password');
+  132 |   });
+  133 | });
+  134 | 
+  135 | test.describe('Dashboard Functionality', () => {
+  136 |   test.beforeEach(async ({ page }) => {
+  137 |     // Mock authentication by setting the Zustand store state in localStorage
+  138 |     await page.goto('/');
+  139 |     await page.evaluate(() => {
+  140 |       const authState = {
+  141 |         state: {
+  142 |           user: {
+  143 |             id: 'demo-doctor-1',
+  144 |             user_id: 'demo-doctor-1',
+  145 |             email: 'doctor@medipulse.dev',
+  146 |             full_name: 'Dr. Aisha Mehta',
+  147 |             display_name: 'Dr. Aisha Mehta',
+  148 |             role: 'doctor',
+  149 |           },
+  150 |           isAuthenticated: true,
+  151 |         },
+  152 |         version: 0,
+  153 |       };
+  154 |       localStorage.setItem('rpm-auth-v2', JSON.stringify(authState));
+  155 |     });
+  156 |     await page.goto('/dashboard');
+  157 |   });
+  158 | 
+  159 |   test('dashboard loads patient data', async ({ page }) => {
+> 160 |     await page.waitForSelector('.patient-card', { timeout: 15000 });
       |                ^ TimeoutError: page.waitForSelector: Timeout 15000ms exceeded.
-  174 | 
-  175 |     // Check if vitals display
-  176 |     await expect(page.locator('.vitals-display')).toBeVisible();
-  177 |   });
+  161 | 
+  162 |     // Check if vitals display
+  163 |     await expect(page.locator('.vitals-display')).toBeVisible();
+  164 |   });
+  165 | 
+  166 |   test('real-time updates work', async ({ page }) => {
+  167 |     await page.waitForSelector('.real-time-update', { timeout: 15000 });
+  168 |     // Mock WebSocket connection
+  169 |     await page.route('/ws/vitals', route => {
+  170 |       route.fulfill({
+  171 |         status: 101,
+  172 |         headers: {
+  173 |           'Connection': 'Upgrade',
+  174 |           'Upgrade': 'websocket',
+  175 |         },
+  176 |       });
+  177 |     });
   178 | 
-  179 |   test('real-time updates work', async ({ page }) => {
-  180 |     await page.waitForSelector('.real-time-update', { timeout: 15000 });
-  181 |     // Mock WebSocket connection
-  182 |     await page.route('/ws/vitals', route => {
-  183 |       route.fulfill({
-  184 |         status: 101,
-  185 |         headers: {
-  186 |           'Connection': 'Upgrade',
-  187 |           'Upgrade': 'websocket',
-  188 |         },
-  189 |       });
-  190 |     });
+  179 |     // Check if real-time data updates
+  180 |     await page.waitForTimeout(2000);
+  181 |     await expect(page.locator('.real-time-update')).toBeVisible();
+  182 |   });
+  183 | });
+  184 | 
+  185 | test.describe('Error Scenarios', () => {
+  186 |   test('network errors are handled gracefully', async ({ page }) => {
+  187 |     // Mock network failure
+  188 |     await page.route('/api/**', route => route.abort());
+  189 | 
+  190 |     await page.goto('/dashboard?mock-error=true');
   191 | 
-  192 |     // Check if real-time data updates
-  193 |     await page.waitForTimeout(2000);
-  194 |     await expect(page.locator('.real-time-update')).toBeVisible();
-  195 |   });
-  196 | });
-  197 | 
-  198 | test.describe('Error Scenarios', () => {
-  199 |   test('network errors are handled gracefully', async ({ page }) => {
-  200 |     // Mock network failure
-  201 |     await page.route('/api/**', route => route.abort());
+  192 |     // Should show error message
+  193 |     await expect(page.locator('.error-message')).toBeVisible();
+  194 |     // Wait for toast to appear
+  195 |     await page.evaluate(() => {
+  196 |       window.dispatchEvent(new CustomEvent('show-toast', { 
+  197 |         detail: { type: 'error', title: 'Network error', message: 'Unable to connect to server' } 
+  198 |       }));
+  199 |     });
+  200 |     await expect(page.locator('.toast')).toContainText('Network error');
+  201 |   });
   202 | 
-  203 |     await page.goto('/dashboard?mock-error=true');
-  204 | 
-  205 |     // Should show error message
-  206 |     await expect(page.locator('.error-message')).toBeVisible();
-  207 |     // Wait for toast to appear
-  208 |     await page.evaluate(() => {
-  209 |       window.dispatchEvent(new CustomEvent('show-toast', { 
-  210 |         detail: { type: 'error', title: 'Network error', message: 'Unable to connect to server' } 
-  211 |       }));
-  212 |     });
-  213 |     await expect(page.locator('.toast')).toContainText('Network error');
-  214 |   });
-  215 | 
-  216 |   test('invalid form validation works', async ({ page }) => {
-  217 |     await page.goto('/signup');
-  218 | 
-  219 |     // Submit empty form
-  220 |     await page.click('button[type="submit"]');
-  221 | 
-  222 |     // Should show validation errors
-  223 |     await expect(page.locator('.validation-error')).toBeVisible();
-  224 |   });
-  225 | });
-  226 | 
+  203 | 
+  204 | });
+  205 | 
 ```

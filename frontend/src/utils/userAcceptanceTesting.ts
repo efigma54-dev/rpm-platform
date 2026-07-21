@@ -1197,7 +1197,7 @@ export class UserAcceptanceTesting {
   }
 
   // Send notification
-  private sendNotification(trigger: string, data: any): void {
+  private sendNotification(trigger: string, _data: any): void {
     if (!this.config.notifications.enabled) return;
     
     const notificationTrigger = this.config.notifications.triggers.find(t => t.event === trigger);

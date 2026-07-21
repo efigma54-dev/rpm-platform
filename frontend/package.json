@@ -19,8 +19,12 @@
     "start:prod": "npm run preview"
   },
   "dependencies": {
+    "@sentry/react": "^10.67.0",
+    "@sentry/vite-plugin": "^5.4.0",
     "@supabase/supabase-js": "^2.105.4",
     "@tanstack/react-query": "^5.17.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
     "axios": "^1.6.5",
     "clsx": "^2.1.0",
     "date-fns": "^3.2.0",

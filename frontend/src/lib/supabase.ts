@@ -30,7 +30,9 @@ export const supabase = createClient(
 export const isSupabaseConfigured = (): boolean => {
   return !!(supabaseUrl && supabaseAnonKey &&
     supabaseUrl !== 'https://demo.supabase.co' &&
-    supabaseAnonKey !== 'demo-anon-key')
+    supabaseUrl !== 'https://your-supabase-url.supabase.co' &&
+    supabaseAnonKey !== 'demo-anon-key' &&
+    supabaseAnonKey !== 'your_supabase_anon_key')
 }
 
 // Test Supabase connection

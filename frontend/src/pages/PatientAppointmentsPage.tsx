@@ -52,7 +52,7 @@ export default function PatientAppointmentsPage() {
               className="h-10 pl-9 pr-3 rounded-lg bg-bg-secondary border border-bg-border text-sm text-text-primary focus:outline-none focus:border-brand w-48 sm:w-64 transition-colors"
             />
           </div>
-          <button className="h-10 w-10 flex items-center justify-center rounded-lg bg-bg-secondary border border-bg-border text-text-muted hover:text-text-primary transition-colors">
+          <button aria-label="Filter appointments" className="h-10 w-10 flex items-center justify-center rounded-lg bg-bg-secondary border border-bg-border text-text-muted hover:text-text-primary transition-colors">
             <Filter size={16} />
           </button>
         </div>
@@ -151,7 +151,7 @@ export default function PatientAppointmentsPage() {
                 {app.status === 'Cancelled' && (
                   <button onClick={handleReschedule} className="btn btn-outline btn-sm flex-1 sm:flex-none justify-center">Rebook</button>
                 )}
-                <button className="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-bg-elevated hover:text-text-primary transition-colors hidden sm:flex">
+                <button aria-label="More options" className="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-bg-elevated hover:text-text-primary transition-colors hidden sm:flex">
                   <MoreVertical size={16} />
                 </button>
               </div>

@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertCircle, RefreshCw } from 'lucide-react';
+import ServerErrorPage from '@/pages/500ErrorPage';
+import NetworkErrorPage from '@/pages/NetworkErrorPage';
 
 interface Props {
   children: ReactNode;
@@ -29,29 +30,31 @@ export class ErrorBoundary extends Component<Props, State> {
     window.location.reload();
   };
 
+  private isNetworkError(error?: Error) {
+    if (!error) return false;
+    return (
+      error.message === 'Failed to fetch' ||
+      error.message === 'NetworkError when attempting to fetch resource.' ||
+      error.name === 'NetworkError' ||
+      !window.navigator.onLine
+    );
+  }
+
   public render() {
     if (this.state.hasError) {
       if (this.props.fallback) {
         return this.props.fallback;
       }
 
+      if (this.isNetworkError(this.state.error)) {
+        return <NetworkErrorPage retry={this.handleReset} />;
+      }
+
       return (
-        <div className="min-h-screen bg-bg-primary flex flex-col items-center justify-center p-6 text-center">
-          <div className="w-20 h-20 bg-danger/10 text-danger rounded-full flex items-center justify-center mb-6">
-            <AlertCircle className="w-10 h-10" />
-          </div>
-          <h1 className="text-2xl font-bold text-text-primary mb-2">Something went wrong</h1>
-          <p className="text-text-secondary max-w-md mb-8">
-            An unexpected error occurred in the application. We've logged the issue and are looking into it.
-          </p>
-          <button
-            onClick={this.handleReset}
-            className="flex items-center gap-2 bg-surface hover:bg-surface-hover text-text-primary px-6 py-3 rounded-xl border border-border/50 transition-colors"
-          >
-            <RefreshCw className="w-4 h-4" />
-            Reload Application
-          </button>
-        </div>
+        <ServerErrorPage 
+          error={this.state.error} 
+          resetErrorBoundary={this.handleReset} 
+        />
       );
     }
 

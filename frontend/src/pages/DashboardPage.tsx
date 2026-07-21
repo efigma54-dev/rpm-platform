@@ -313,7 +313,7 @@ export default function DashboardPage() {
                   {patients.length}
                 </span>
               </div>
-              <button className="w-6 h-6 rounded-md bg-bg-elevated flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
+              <button aria-label="More options" className="w-6 h-6 rounded-md bg-bg-elevated flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
                 <MoreHorizontal size={12} />
               </button>
             </div>
@@ -446,7 +446,7 @@ export default function DashboardPage() {
                   </span>
                 )}
               </div>
-              <button className="w-6 h-6 rounded-md bg-bg-elevated flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
+              <button aria-label="More options" className="w-6 h-6 rounded-md bg-bg-elevated flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
                 <MoreHorizontal size={12} />
               </button>
             </div>

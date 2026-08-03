@@ -65,6 +65,13 @@ maintenance/logs/
 tmp/
 temp/
 .cache/
+frontend/playwright-report/
+frontend/test-results/
+frontend/auth-check-v2.mjs
+frontend/auth-verify.js
+frontend/auth-verify.mjs
+frontend/playwright-debug-supabase.mjs
+frontend/tmp-*.mjs
 
 # IDE
 .vscode/

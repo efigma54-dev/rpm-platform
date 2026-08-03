@@ -78,7 +78,9 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
 // ── Role-aware home redirect ──────────────────────────────────────
 function HomeRedirect() {
   const user = useAuthStore((s) => s.user)
-  return <Navigate to={user?.role === 'patient' ? '/portal' : '/dashboard'} replace />
+  if (!user) return <Navigate to="/login" replace />
+  if (user.role === 'patient') return <Navigate to="/portal" replace />
+  return <Navigate to="/dashboard" replace />
 }
 
 // ── Gated page wrapper ────────────────────────────────────────────

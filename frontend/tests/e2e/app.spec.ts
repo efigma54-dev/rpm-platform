@@ -128,7 +128,8 @@ test.describe('Authentication Flow', () => {
     await page.click('button[type="submit"]');
 
     // Should show error message
-    await expect(page.locator('.text-danger')).toContainText('Invalid email or password');
+    // Target the error paragraph specifically (icon also uses .text-danger)
+    await expect(page.locator('p.text-xs.text-danger')).toContainText('Invalid email or password');
   });
 });
 

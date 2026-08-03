@@ -53,9 +53,26 @@ export default function LoginPage() {
   const [fullName, setFullName] = useState('')
   const [signUpErrors, setSignUpErrors] = useState<string[]>([])
 
+  const user = useAuthStore((s) => s.user)
+  const [showWelcome, setShowWelcome] = useState(false)
+  const [welcomeText, setWelcomeText] = useState('')
+
   useEffect(() => {
-    if (isAuthenticated) navigate('/app', { replace: true })
-  }, [isAuthenticated, navigate])
+    // When authentication completes, show a small welcome message then redirect.
+    if (isAuthenticated && user) {
+      const roleLabel = user.role === 'doctor' ? 'Dr.' : user.role === 'admin' ? 'Admin' : ''
+      const name = user.display_name || user.full_name || user.email || ''
+      setWelcomeText(roleLabel ? `Welcome back ${roleLabel} ${name}` : `Welcome back ${name}`)
+      setShowWelcome(true)
+
+      const t = setTimeout(() => {
+        setShowWelcome(false)
+        navigate('/app', { replace: true })
+      }, 900)
+
+      return () => clearTimeout(t)
+    }
+  }, [isAuthenticated, user, navigate])
 
   useEffect(() => { if (loginError) setErr(loginError) }, [loginError])
 
@@ -503,7 +520,7 @@ export default function LoginPage() {
               }}>
                 <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#7C5CFC' }} />
                 <p style={{ fontSize: 13, color: '#F1F5F9', margin: 0 }}>
-                  Sign up is coming soon. Use demo credentials to explore the platform.
+                  Registration is currently available only through hospital administrators.
                 </p>
                 <button
                   type="button"
@@ -516,6 +533,18 @@ export default function LoginPage() {
             )}
           </div>
         </div>
+
+        {/* Success welcome overlay shown briefly before redirect */}
+        {showWelcome && (
+          <div className="fixed inset-0 flex items-start justify-center pointer-events-none z-50">
+            <div className="mt-24 bg-bg-card/95 text-text-primary border border-bg-border rounded-lg px-6 py-3 shadow-lg pointer-events-auto">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-brand flex items-center justify-center text-white">✓</div>
+                <div className="text-sm font-medium">{welcomeText}</div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Demo hint */}
         <p className="lg:absolute bottom-6 left-1/2 -translate-x-1/2 text-2xs text-text-muted text-center max-w-xs">

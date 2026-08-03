@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { User, UserRole } from '@/types'
 import { authService } from '@/lib/auth'
-import { supabase } from '@/lib/supabase'
+import { supabase, isSupabaseConfigured } from '@/lib/supabase'
 
 export const DEMO_USERS: Record<string, { password: string; user: User }> = {
   'doctor@medipulse.dev': {
@@ -55,10 +55,6 @@ export const DEMO_USERS: Record<string, { password: string; user: User }> = {
   },
 }
 
-function hasSupabase() {
-  const url = import.meta.env.VITE_SUPABASE_URL ?? ''
-  return url.startsWith('https://') && !url.includes('your-project')
-}
 
 function profileFromSupabaseUser(user: NonNullable<Awaited<ReturnType<typeof supabase.auth.getUser>>['data']['user']>): User {
   return {
@@ -69,6 +65,24 @@ function profileFromSupabaseUser(user: NonNullable<Awaited<ReturnType<typeof sup
     display_name: user.user_metadata?.full_name ?? user.email ?? '',
     role: (user.user_metadata?.role as UserRole) ?? 'doctor',
     created_at: user.created_at,
+  }
+}
+
+function clearAuthStorage() {
+  const storages = [window.localStorage, window.sessionStorage]
+
+  for (const storage of storages) {
+    if (!storage) continue
+
+    const keys = Array.from({ length: storage.length }, (_, index) => storage.key(index)).filter(
+      (key): key is string => Boolean(key)
+    )
+
+    for (const key of keys) {
+      if (key === 'rpm-auth-v2' || key === 'supabase-auth-storage' || key.includes('supabase') || key.includes('sb:')) {
+        storage.removeItem(key)
+      }
+    }
   }
 }
 
@@ -110,7 +124,7 @@ export const useAuthStore = create<AuthState>()(
           return {}
         }
 
-        if (hasSupabase()) {
+        if (isSupabaseConfigured()) {
           const result = await authService.signInWithEmail(email, password)
           if (!result.success) {
             set({ isLoading: false, loginError: result.error })
@@ -134,7 +148,7 @@ export const useAuthStore = create<AuthState>()(
       signInWithGoogle: async () => {
         set({ isLoading: true, loginError: null })
 
-        if (!hasSupabase()) {
+        if (!isSupabaseConfigured()) {
           const msg = 'Google Sign-In requires Supabase configuration'
           set({ isLoading: false, loginError: msg })
           return { error: msg }
@@ -153,7 +167,7 @@ export const useAuthStore = create<AuthState>()(
       signInWithPhone: async (phone: string) => {
         set({ isLoading: true, loginError: null })
 
-        if (!hasSupabase()) {
+        if (!isSupabaseConfigured()) {
           const msg = 'Phone Sign-In requires Supabase configuration'
           set({ isLoading: false, loginError: msg })
           return { error: msg }
@@ -172,7 +186,7 @@ export const useAuthStore = create<AuthState>()(
       verifyPhoneOTP: async (phone: string, token: string) => {
         set({ isLoading: true, loginError: null })
 
-        if (!hasSupabase()) {
+        if (!isSupabaseConfigured()) {
           const msg = 'Phone verification requires Supabase configuration'
           set({ isLoading: false, loginError: msg })
           return { error: msg }
@@ -196,7 +210,7 @@ export const useAuthStore = create<AuthState>()(
       signUp: async (email: string, password: string, fullName: string) => {
         set({ isLoading: true, loginError: null })
 
-        if (!hasSupabase()) {
+        if (!isSupabaseConfigured()) {
           const msg = 'Sign up requires Supabase configuration'
           set({ isLoading: false, loginError: msg })
           return { error: msg }
@@ -213,15 +227,25 @@ export const useAuthStore = create<AuthState>()(
       },
 
       signOut: async () => {
-        if (hasSupabase()) {
-          await authService.signOut()
+        set({ isLoading: true, loginError: null })
+
+        try {
+          if (isSupabaseConfigured()) {
+            await authService.signOut()
+          }
+        } catch (error) {
+          console.warn('Supabase sign-out warning:', error)
         }
-        set({ user: null, session: null, isAuthenticated: false })
+
+        clearAuthStorage()
+
+        set({ user: null, session: null, isAuthenticated: false, isLoading: false })
       },
+
 
       initialize: async () => {
         set({ isLoading: true })
-        if (hasSupabase()) {
+        if (isSupabaseConfigured()) {
           try {
             const { data: { session } } = await supabase.auth.getSession()
             if (session) {
@@ -240,3 +264,22 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 )
+
+// Ensure a single centralized Supabase auth listener updates the store for sign-in/sign-out, OAuth redirects, and token refresh events.
+supabase.auth.onAuthStateChange((event, session) => {
+  const setState = useAuthStore.setState
+
+  if (event === 'SIGNED_IN' && session?.user) {
+    setState({
+      user: profileFromSupabaseUser(session.user),
+      isAuthenticated: true,
+      isLoading: false,
+      loginError: null,
+    })
+  } else if (event === 'SIGNED_OUT') {
+    setState({ user: null, isAuthenticated: false, isLoading: false, loginError: null })
+  } else if (event === 'TOKEN_REFRESHED' && session?.user) {
+    setState({ user: profileFromSupabaseUser(session.user), isAuthenticated: true })
+  }
+})
+

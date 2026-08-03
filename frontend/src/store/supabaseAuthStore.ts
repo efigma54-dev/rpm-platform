@@ -1,6 +1,10 @@
 /**
- * Supabase Authentication Store
- * Handles authentication state with Supabase auth system
+ * Supabase Authentication Store (DEPRECATED)
+ *
+ * NOTE: This file implemented an auth store and an auth-state listener in an earlier iteration.
+ * The active auth implementation is consolidated in src/store/authStore.ts. This file is kept
+ * for reference only and should not be imported by application code. If you are consolidating
+ * auth logic, remove this file once the migration is complete.
  */
 
 import { create } from 'zustand'
@@ -205,37 +209,6 @@ export const useSupabaseAuthStore = create<AuthState>()(
   )
 )
 
-// Set up auth state listener
-supabase.auth.onAuthStateChange((event, session) => {
-  const store = useSupabaseAuthStore.getState()
-
-  if (event === 'SIGNED_IN' && session?.user) {
-    const userData: User = {
-      id: session.user.id,
-      user_id: session.user.id,
-      email: session.user.email || '',
-      full_name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || '',
-      display_name: session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || '',
-      role: session.user.user_metadata?.role || 'patient',
-      avatar_url: session.user.user_metadata?.avatar_url || null,
-      phone: session.user.phone || null,
-      phone_number: session.user.phone || null,
-      email_verified: session.user.email_confirmed_at ? true : false,
-      created_at: session.user.created_at || new Date().toISOString(),
-    }
-
-    useSupabaseAuthStore.setState({
-      user: userData,
-      isAuthenticated: true,
-      isLoading: false,
-      error: null
-    })
-  } else if (event === 'SIGNED_OUT') {
-    useSupabaseAuthStore.setState({
-      user: null,
-      isAuthenticated: false,
-      isLoading: false,
-      error: null
-    })
-  }
-})
+// Deprecated: supabase auth listener disabled here because authentication is consolidated in src/store/authStore.ts
+// Keeping this file for backward compatibility and reference only. Do NOT register a second onAuthStateChange listener here — the canonical listener lives in authStore.ts.
+// If you are confident no code references this deprecated store, it can be removed in a follow-up commit.

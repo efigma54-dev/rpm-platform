@@ -117,15 +117,40 @@ class AuthService {
 
       if (error) {
         console.error('Email sign-in error:', error)
-        return { success: false, error: error.message }
+        // Map common Supabase error statuses/messages to UX-friendly text
+        const status = (error as any)?.status
+        const msg = (error as any)?.message || String(error)
+
+        if (status === 401 || /invalid credential|invalid password|invalid login/i.test(msg)) {
+          return { success: false, error: 'Incorrect email or password.' }
+        }
+
+        if (status >= 500) {
+          return { success: false, error: 'Server error. Try again later.' }
+        }
+
+        if (/network|fetch|failed to fetch|ENOTFOUND|getaddrinfo/i.test(msg)) {
+          return { success: false, error: 'Backend unavailable. Please check your connection or try later.' }
+        }
+
+        return { success: false, error: msg }
+      }
+
+      // Defensive: ensure user exists
+      if (!data || !data.user) {
+        return { success: false, error: 'Authentication failed. No session returned.' }
       }
 
       return { success: true, user: data.user }
     } catch (err) {
       console.error('Email sign-in exception:', err)
+      const message = err instanceof Error ? err.message : String(err)
+      if (/network|fetch|ENOTFOUND|getaddrinfo/i.test(message)) {
+        return { success: false, error: 'Backend unavailable. Please check your connection or try later.' }
+      }
       return {
         success: false,
-        error: err instanceof Error ? err.message : 'Failed to sign in with email'
+        error: message || 'Failed to sign in with email'
       }
     }
   }
